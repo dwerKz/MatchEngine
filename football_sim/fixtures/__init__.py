@@ -1,0 +1,57 @@
+from .league_teams import (
+    AC_MILAN,
+    ARSENAL,
+    ATLETICO_MADRID,
+    BAYER_LEVERKUSEN,
+    BAYERN_MUNICH,
+    BENFICA,
+    BORUSSIA_DORTMUND,
+    CHELSEA,
+    INTER_MILAN,
+    JUVENTUS,
+    MANCHESTER_UNITED,
+    NAPOLI,
+    NEW_LEAGUE_TEAMS,
+    NEWCASTLE_UNITED,
+    PSG,
+    RB_LEIPZIG,
+    TOTTENHAM,
+    LIVERPOOL,
+)
+from .real_teams import FC_BARCELONA, MANCHESTER_CITY, REAL_FIXTURE_TEAMS, REAL_MADRID
+from .sample_teams import ALL_FIXTURE_TEAMS, MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM, mirror_team, weaken_team
+
+
+LEAGUE_20 = REAL_FIXTURE_TEAMS + NEW_LEAGUE_TEAMS
+
+__all__ = [
+    "STRONG_TEAM",
+    "MEDIUM_TEAM",
+    "WEAK_TEAM",
+    "ALL_FIXTURE_TEAMS",
+    "mirror_team",
+    "weaken_team",
+    "FC_BARCELONA",
+    "REAL_MADRID",
+    "MANCHESTER_CITY",
+    "REAL_FIXTURE_TEAMS",
+    "LIVERPOOL",
+    "ARSENAL",
+    "MANCHESTER_UNITED",
+    "CHELSEA",
+    "BAYERN_MUNICH",
+    "BORUSSIA_DORTMUND",
+    "PSG",
+    "INTER_MILAN",
+    "AC_MILAN",
+    "JUVENTUS",
+    "NAPOLI",
+    "ATLETICO_MADRID",
+    "TOTTENHAM",
+    "BAYER_LEVERKUSEN",
+    "NEWCASTLE_UNITED",
+    "RB_LEIPZIG",
+    "BENFICA",
+    "NEW_LEAGUE_TEAMS",
+    "LEAGUE_20",
+]

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor de Meci — Fotbal (conectat la Python)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --pitch-dark: #1B4332;
+  --pitch-light: #235240;
+  --chrome-bg: #0B0F14;
+  --chrome-panel: #11161D;
+  --chrome-panel-2: #161C25;
+  --chrome-border: #232B36;
+  --accent: #F2C14E;
+  --accent-dim: #8A6A26;
+  --text-primary: #E8E6E1;
+  --text-secondary: #8B94A3;
+  --line: rgba(255,255,255,0.78);
+  --red: #E5484D;
+  --green: #3DD68C;
+  --font-display: 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: radial-gradient(circle at 50% -10%, #182430 0%, var(--chrome-bg) 55%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+#app { height: 100vh; display: flex; flex-direction: column; }
+button { font-family: var(--font-body); cursor: pointer; }
+select, input { font-family: var(--font-body); }
+
+
+.setup-screen {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(11,15,20,0.88), rgba(11,15,20,0.94)),
+    repeating-linear-gradient(90deg, var(--pitch-dark) 0 40px, var(--pitch-light) 40px 80px);
+}
+.setup-card {
+  background: var(--chrome-panel);
+  border: 1px solid var(--chrome-border);
+  border-radius: 14px;
+  padding: 40px 44px;
+  width: min(560px, 92vw);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+}
+.setup-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-align: center;
+}
+.setup-sub {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 6px;
+  margin-bottom: 30px;
+}
+.setup-row {
+  display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px;
+}
+.seed-row { flex-direction: column; align-items: stretch; }
+.team-picker { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.team-picker label, .seed-row label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary);
+}
+.team-picker select, .seed-row input {
+  background: var(--chrome-panel-2); color: var(--text-primary);
+  border: 1px solid var(--chrome-border); border-radius: 8px;
+  padding: 11px 12px; font-size: 15px; font-weight: 500;
+}
+.vs-label {
+  font-family: var(--font-display); color: var(--accent-dim); font-size: 18px; padding-bottom: 12px;
+}
+.btn-primary {
+  width: 100%; margin-top: 8px;
+  background: var(--accent); color: #1a1300; border: none; border-radius: 9px;
+  padding: 15px; font-family: var(--font-display); font-weight: 600; font-size: 16px;
+  letter-spacing: 0.06em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(242,193,78,0.3); }
+.btn-primary:active { transform: translateY(0); }
+
+
+.match-screen { flex: 1; display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+
+.scorebar {
+  display: grid; grid-template-columns: 1fr auto 1fr auto;
+  align-items: center; gap: 18px;
+  background: var(--chrome-panel);
+  border-bottom: 1px solid var(--chrome-border);
+  padding: 14px 24px;
+}
+.team-chip {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 17px; letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+.team-chip.right { justify-content: flex-end; }
+.team-chip .dot {
+  width: 13px; height: 13px; border-radius: 50%; background: var(--tc);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.score-block {
+  font-family: var(--font-mono); font-weight: 700; font-size: 30px;
+  background: var(--chrome-panel-2); border: 1px solid var(--chrome-border);
+  border-radius: 8px; padding: 4px 18px; min-width: 110px; text-align: center;
+}
+.score-sep { color: var(--text-secondary); margin: 0 6px; }
+.clock {
+  font-family: var(--font-mono); font-weight: 700; font-size: 18px; color: var(--accent);
+  background: var(--chrome-panel-2); border: 1px solid var(--chrome-border);
+  border-radius: 8px; padding: 8px 14px; min-width: 64px; text-align: center;
+}
+
+.main-area { flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+
+.pitch-wrap { position: relative; display: flex; flex-direction: column; padding: 16px; min-height: 0; }
+#pitch {
+  flex: 1; width: 100%; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--chrome-border), 0 10px 30px rgba(0,0,0,0.4);
+  min-height: 0;
+}
+.player-mark circle { transition: r 0.15s ease; }
+.player-mark.sent-off circle { opacity: 0.18; }
+.pulse-active circle { animation: pulseActive 0.9s ease-in-out infinite; }
+.pulse-goal circle { animation: pulseGoal 0.6s ease-in-out infinite; }
+@keyframes pulseActive {
+  0%, 100% { r: 2.6; filter: drop-shadow(0 0 0 rgba(242,193,78,0)); }
+  50% { r: 3.4; filter: drop-shadow(0 0 2px var(--accent)); }
+}
+@keyframes pulseGoal {
+  0%, 100% { r: 2.8; }
+  50% { r: 4.2; }
+}
+#ball { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); transition: cx 0.5s ease, cy 0.5s ease; }
+
+.goal-flash {
+  position: absolute; inset: 16px; border-radius: 10px; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(242,193,78,0.55), transparent 70%);
+  animation: goalFlash 0.9s ease-out forwards;
+}
+@keyframes goalFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+
+.pitch-controls {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap;
+}
+.ctrl-btn {
+  background: var(--chrome-panel-2); color: var(--text-primary); border: 1px solid var(--chrome-border);
+  border-radius: 8px; padding: 10px 16px; font-size: 16px; font-weight: 600;
+}
+.ctrl-btn.small { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.05em; padding: 9px 12px; }
+.ctrl-btn:hover { border-color: var(--accent-dim); }
+.speed-group { display: flex; gap: 4px; background: var(--chrome-panel-2); border: 1px solid var(--chrome-border); border-radius: 8px; padding: 3px; }
+.speed-btn {
+  background: transparent; color: var(--text-secondary); border: none; border-radius: 6px;
+  padding: 7px 11px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+}
+.speed-btn.active { background: var(--accent); color: #1a1300; }
+
+
+.side-panel { border-left: 1px solid var(--chrome-border); display: flex; flex-direction: column; min-height: 0; background: var(--chrome-panel); }
+.tabs { display: flex; border-bottom: 1px solid var(--chrome-border); flex-shrink: 0; overflow-x: auto; }
+.tab-btn {
+  flex: 1; background: transparent; border: none; color: var(--text-secondary);
+  font-family: var(--font-display); font-size: 11px; letter-spacing: 0.04em;
+  padding: 12px 6px; border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-content { flex: 1; overflow-y: auto; padding: 14px; min-height: 0; }
+
+.commentary-feed { display: flex; flex-direction: column; gap: 10px; }
+.line { font-size: 13px; line-height: 1.5; display: flex; gap: 8px; }
+.line .minute { font-family: var(--font-mono); color: var(--accent); font-weight: 700; flex-shrink: 0; width: 40px; }
+.line .text { color: var(--text-primary); }
+.line.goal-line .text { color: var(--accent); font-weight: 700; }
+.line.red-line .text { color: var(--red); }
+.line.system { color: var(--text-secondary); font-style: italic; border-top: 1px dashed var(--chrome-border); padding-top: 10px; }
+.line.system .minute { display: none; }
+
+.player-row, .bench-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-radius: 6px; font-size: 13px;
+}
+.player-row:hover, .bench-row:hover { background: var(--chrome-panel-2); }
+.player-row.removed { opacity: 0.45; }
+.p-pos { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); width: 30px; flex-shrink: 0; }
+.p-name { flex: 1; }
+.p-tag { font-size: 10px; color: var(--red); font-weight: 700; }
+.sub-btn {
+  background: var(--chrome-panel-2); color: var(--accent); border: 1px solid var(--accent-dim);
+  border-radius: 5px; padding: 4px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+}
+.subs-used { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+.subs-section-title {
+  font-family: var(--font-display); font-size: 11px; letter-spacing: 0.06em; color: var(--text-secondary);
+  margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--chrome-border);
+}
+.bench-empty { color: var(--text-secondary); font-size: 12px; padding: 8px 6px; }
+
+.stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stats-table td { padding: 9px 4px; border-bottom: 1px solid var(--chrome-border); text-align: center; width: 30%; }
+.stats-table td.stat-label { color: var(--text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; width: 40%; }
+.stats-table td:first-child, .stats-table td:last-child { font-family: var(--font-mono); font-weight: 700; font-size: 15px; }
+
+
+.debug-panel {
+  border-top: 1px solid var(--chrome-border); background: var(--chrome-panel);
+  padding: 10px 20px; font-size: 12px; flex-shrink: 0;
+}
+.debug-panel.hidden { display: none; }
+.debug-title { font-family: var(--font-mono); color: var(--accent); margin-bottom: 6px; font-weight: 700; }
+.debug-probs { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+.prob-item { font-family: var(--font-mono); color: var(--text-secondary); }
+.prob-item.chosen { color: var(--green); font-weight: 700; }
+.debug-ratings { color: var(--text-secondary); font-family: var(--font-mono); font-size: 11px; }
+
+
+@media (max-width: 860px) {
+  .main-area { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .side-panel { border-left: none; border-top: 1px solid var(--chrome-border); max-height: 40vh; }
+  .setup-row { flex-direction: column; align-items: stretch; }
+  .vs-label { text-align: center; padding: 4px 0; }
+}
+
+
+.setup-sub.connected { color: var(--green); font-size: 12px; }
+.loading { color: var(--text-secondary); font-family: var(--font-display); font-size: 16px; letter-spacing: 0.05em; }
+.setup-error { color: var(--red); font-size: 13px; text-align: center; margin-top: 12px; min-height: 18px; }
+.setup-card code {
+  display: inline-block; background: var(--chrome-bg); border: 1px solid var(--chrome-border);
+  border-radius: 6px; padding: 4px 10px; font-family: var(--font-mono); color: var(--accent); margin-top: 4px;
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+
+const API = "";
+
+const FORMATION_LAYOUT = {
+  "4-4-2": [
+    { pos: "GK", x: 6, y: 50 },
+    { pos: "LB", x: 22, y: 16 }, { pos: "CB", x: 18, y: 38 }, { pos: "CB", x: 18, y: 62 }, { pos: "RB", x: 22, y: 84 },
+    { pos: "LM", x: 50, y: 16 }, { pos: "CM", x: 46, y: 38 }, { pos: "CM", x: 46, y: 62 }, { pos: "RM", x: 50, y: 84 },
+    { pos: "ST", x: 80, y: 40 }, { pos: "ST", x: 80, y: 60 },
+  ],
+  "4-3-3": [
+    { pos: "GK", x: 6, y: 50 },
+    { pos: "LB", x: 22, y: 16 }, { pos: "CB", x: 18, y: 38 }, { pos: "CB", x: 18, y: 62 }, { pos: "RB", x: 22, y: 84 },
+    { pos: "CDM", x: 40, y: 50 }, { pos: "CM", x: 52, y: 32 }, { pos: "CM", x: 52, y: 68 },
+    { pos: "LW", x: 78, y: 16 }, { pos: "ST", x: 85, y: 50 }, { pos: "RW", x: 78, y: 84 },
+  ],
+  "4-2-3-1": [
+    { pos: "GK", x: 6, y: 50 },
+    { pos: "LB", x: 22, y: 16 }, { pos: "CB", x: 18, y: 38 }, { pos: "CB", x: 18, y: 62 }, { pos: "RB", x: 22, y: 84 },
+    { pos: "CDM", x: 38, y: 38 }, { pos: "CDM", x: 38, y: 62 },
+    { pos: "LM", x: 62, y: 16 }, { pos: "CAM", x: 62, y: 50 }, { pos: "RM", x: 62, y: 84 },
+    { pos: "ST", x: 85, y: 50 },
+  ],
+  "3-5-2": [
+    { pos: "GK", x: 6, y: 50 },
+    { pos: "CB", x: 18, y: 30 }, { pos: "CB", x: 16, y: 50 }, { pos: "CB", x: 18, y: 70 },
+    { pos: "LWB", x: 38, y: 10 }, { pos: "CM", x: 48, y: 35 }, { pos: "CM", x: 46, y: 50 }, { pos: "CM", x: 48, y: 65 }, { pos: "RWB", x: 38, y: 90 },
+    { pos: "ST", x: 80, y: 40 }, { pos: "ST", x: 80, y: 60 },
+  ],
+};
+
+function layoutSide(side, mirrored) {
+  const template = FORMATION_LAYOUT[side.formation];
+  const used = new Set();
+  const out = [];
+  for (const slot of template) {
+    let player = side.players.find((p) => p.position === slot.pos && !used.has(p.name));
+    if (!player) player = side.players.find((p) => !used.has(p.name));
+    if (!player) continue;
+    used.add(player.name);
+    const x = mirrored ? 100 - slot.x : slot.x;
+    out.push({ player, x, y: slot.y, sentOff: side.removed.has(player.name) });
+  }
+  return out;
+}
+
+
+function ballTargetFor(state, ev, counter) {
+  const possIsHome = ev.possessing_side === "home";
+  const actingIsHome = ev.acting_side === "home";
+  if (ev.type === "sut") {
+    const xBase = actingIsHome ? 93 : 7;
+    const y = 50 + (hashJitter(counter) * 14 - 7);
+    return { x: xBase, y: Math.max(38, Math.min(62, y)) };
+  }
+  if (ev.type === "corner") {
+    const xBase = actingIsHome ? 97 : 3;
+    const y = hashJitter(counter) > 0.5 ? 4 : 96;
+    return { x: xBase, y };
+  }
+  const zoneMap = possIsHome ? { aparare: 15, mijloc: 50, atac: 85 } : { aparare: 85, mijloc: 50, atac: 15 };
+  const y = 50 + (hashJitter(counter) * 40 - 20);
+  return { x: zoneMap[ev.zone] ?? 50, y: Math.max(10, Math.min(90, y)) };
+}
+function hashJitter(seedInt) {
+  const x = Math.sin(seedInt * 999.77) * 10000;
+  return x - Math.floor(x);
+}
+
+
+const TPL = {
+  goal: ["GOOOL! {p} marcheaza pentru {t}!", "{p} inscrie! {t} isi vede eforturile rasplatite.",
+    "Este gol! {p} nu a ratat ocazia.", "Fantastic! {p} trimite mingea in plasa!"],
+  saved: ["{p} suteaza, dar {gk} respinge sigur.", "Ocazie mare - {gk} scoate mingea de la vinclu!",
+    "{p} incearca, {gk} este la post si apara.", "Sut periculos, {gk} intervine impecabil."],
+  offtarget: ["{p} suteaza, dar mingea trece pe langa poarta.", "Ocazie ratata de {t} - {p} nu incadreaza poarta.",
+    "{p} trage, insa fara precizie.", "Sansa irosita pentru {t}."],
+  faul: ["Fault comis de {p} ({t}).", "{p} intervine dur, arbitrul fluiera fault.",
+    "{t} comite fault, jocul se opreste.", "Interventie nereglementara a lui {p}."],
+  corner: ["{t} castiga un corner.", "Minge la corner pentru {t}.", "{t} va executa o lovitura de colt.",
+    "Corner pentru {t} dupa presiune."],
+  avans: ["{t} avanseaza cu mingea.", "Constructie atenta din partea lui {t}.",
+    "{t} progreseaza spre poarta adversa.", "Faza de posesie pentru {t}."],
+  schimbare_posesie: ["{p} recupereaza mingea pentru {t}.", "Interventie reusita a lui {p}.",
+    "{t} castiga mingea inapoi.", "Recuperare importanta a lui {p}."],
+  yellow: ["Cartonas galben pentru {p}.", "{p} este avertizat.", "Galben in carnetul arbitrului pentru {p}."],
+  red: ["Cartonas rosu direct pentru {p}! Interventie extrem de dura.", "{p} este eliminat!", "Rosu direct pentru {p}!"],
+  secondYellow: ["Al doilea galben pentru {p} - inseamna rosu!", "{p} vede al 2-lea galben si e eliminat."],
+  injury: ["{p} ramane la pamant, accidentare.", "{p} paraseste terenul accidentat."],
+};
+function pick(rng, list) { return list[Math.floor(rng() * list.length)]; }
+function fmt(str, vars) { return str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? ""); }
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function commentaryFor(ev, rng, teamName) {
+  if (ev.type === "halftime") return "--- PAUZA ---";
+  const t = teamName(ev.acting_side), p = ev.player;
+  let line = "";
+  if (ev.type === "sut") {
+    const key = ev.is_goal ? "goal" : ev.shot.on_target ? "saved" : "offtarget";
+    line = fmt(pick(rng, TPL[key]), { p, t, gk: ev.shot.goalkeeper });
+  } else if (ev.type === "faul") {
+    line = fmt(pick(rng, TPL.faul), { p, t });
+  } else if (ev.type === "corner") {
+    line = fmt(pick(rng, TPL.corner), { t });
+  } else if (ev.type === "avans") {
+    line = fmt(pick(rng, TPL.avans), { t });
+  } else if (ev.type === "schimbare_posesie") {
+    line = fmt(pick(rng, TPL.schimbare_posesie), { p, t });
+  }
+  if (ev.red_card) line += " " + fmt(pick(rng, ev.second_yellow ? TPL.secondYellow : TPL.red), { p });
+  else if (ev.yellow_card) line += " " + fmt(pick(rng, TPL.yellow), { p });
+  if (ev.injury) line += " " + fmt(pick(rng, TPL.injury), { p });
+  return line;
+}
+
+
+const App = {
+  teams: [],
+  matchId: null,
+  home: null, away: null,
+  eventsShown: [],
+  playing: false, speed: 1, timer: null,
+  activeTab: "commentary", debugOn: false, lastEvent: null,
+  trail: [], eventCounter: 0,
+  commentaryRng: null,
+  serverOffline: false,
+  finished: false,
+
+  async init() {
+    this.renderLoading();
+    try {
+      const res = await fetch(`${API}/api/teams`);
+      this.teams = await res.json();
+      this.renderSetup();
+    } catch (e) {
+      this.serverOffline = true;
+      this.renderOfflineError();
+    }
+  },
+
+  renderLoading() {
+    document.getElementById("app").innerHTML = `<div class="setup-screen"><div class="loading">Se conecteaza la motor...</div></div>`;
+  },
+
+  renderOfflineError() {
+    document.getElementById("app").innerHTML = `
+      <div class="setup-screen">
+        <div class="setup-card">
+          <div class="setup-title" style="color:var(--red)">SERVER NECONECTAT</div>
+          <div class="setup-sub">
+            Aceasta pagina are nevoie de serverul Python pornit.<br/><br/>
+            In terminal, din folderul proiectului:<br/>
+            <code>python3 webserver.py</code><br/><br/>
+            apoi reincarca aceasta pagina.
+          </div>
+          <button class="btn-primary" onclick="location.reload()">REINCARCA</button>
+        </div>
+      </div>`;
+  },
+
+  groupedTeamOptions() {
+    const demo = this.teams.filter((t) => ["FC Atlas", "CS Speranta", "AS Fulger"].includes(t.name));
+    const real = this.teams.filter((t) => !demo.includes(t));
+    return { demo, real };
+  },
+
+  renderSetup() {
+    const { demo, real } = this.groupedTeamOptions();
+    const optionsHtml = (defaultName) => {
+      let html = '<optgroup label="Cluburi reale">';
+      real.forEach((t) => { html += `<option value="${t.name}" ${t.name === defaultName ? "selected" : ""}>${t.name}</option>`; });
+      html += '</optgroup><optgroup label="Fixtures demo">';
+      demo.forEach((t) => { html += `<option value="${t.name}">${t.name}</option>`; });
+      html += "</optgroup>";
+      return html;
+    };
+    document.getElementById("app").innerHTML = `
+      <div class="setup-screen">
+        <div class="setup-card">
+          <div class="setup-title">MOTOR DE MECI</div>
+          <div class="setup-sub connected">conectat la motorul Python (localhost)</div>
+          <div class="setup-row">
+            <div class="team-picker"><label>Gazda</label><select id="home-select">${optionsHtml("FC Barcelona")}</select></div>
+            <div class="vs-label">VS</div>
+            <div class="team-picker"><label>Oaspete</label><select id="away-select">${optionsHtml("Real Madrid")}</select></div>
+          </div>
+          <div class="setup-row seed-row">
+            <label>Seed (optional)</label>
+            <input id="seed-input" type="number" placeholder="aleator" />
+          </div>
+          <button id="start-btn" class="btn-primary">PORNESTE MECIUL</button>
+          <div id="setup-error" class="setup-error"></div>
+        </div>
+      </div>`;
+    document.getElementById("start-btn").onclick = () => this.startMatch();
+  },
+
+  async startMatch() {
+    const homeName = document.getElementById("home-select").value;
+    const awayName = document.getElementById("away-select").value;
+    const seedRaw = document.getElementById("seed-input").value;
+    const seed = seedRaw === "" ? null : parseInt(seedRaw, 10);
+    const errEl = document.getElementById("setup-error");
+    errEl.textContent = "";
+
+    if (homeName === awayName) { errEl.textContent = "Alege doua echipe diferite."; return; }
+
+    try {
+      const res = await fetch(`${API}/api/match`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ home: homeName, away: awayName, seed }),
+      });
+      const data = await res.json();
+      if (data.error) { errEl.textContent = data.error; return; }
+
+      this.matchId = data.match_id;
+      this.home = { ...data.home, removed: new Set(), score: 0, subsUsed: 0 };
+      this.away = { ...data.away, removed: new Set(), score: 0, subsUsed: 0 };
+      this.eventsShown = [];
+      this.eventCounter = 0;
+      this.commentaryRng = mulberry32((seed ?? Date.now()) ^ 0x5bd1e995);
+      this.playing = false; this.speed = 1; this.finished = false;
+
+      this.renderMatch();
+      this.updatePitch(null);
+    } catch (e) {
+      errEl.textContent = "Nu s-a putut porni meciul - verifica daca serverul ruleaza.";
+    }
+  },
+
+  teamName(side) { return side === "home" ? this.home.name : this.away.name; },
+
+  renderMatch() {
+    const h = this.home, a = this.away;
+    document.getElementById("app").innerHTML = `
+      <div class="match-screen">
+        <div class="scorebar">
+          <div class="team-chip" style="--tc:${h.colors.primary}"><span class="dot"></span>${h.name}</div>
+          <div class="score-block"><span id="score-home">0</span><span class="score-sep">:</span><span id="score-away">0</span></div>
+          <div class="team-chip right" style="--tc:${a.colors.primary}">${a.name}<span class="dot"></span></div>
+          <div class="clock" id="clock">1'</div>
+        </div>
+        <div class="main-area">
+          <div class="pitch-wrap">
+            <svg id="pitch" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="pitch-controls">
+              <button id="play-btn" class="ctrl-btn">▶</button>
+              <div class="speed-group">
+                ${[0.5, 1, 2, 5, 20].map((s) => `<button class="speed-btn" data-speed="${s}">${s === 20 ? "MAX" : s + "x"}</button>`).join("")}
+              </div>
+              <button id="debug-btn" class="ctrl-btn small">DEBUG</button>
+              <button id="new-match-btn" class="ctrl-btn small">MECI NOU</button>
+            </div>
+          </div>
+          <div class="side-panel">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="commentary">COMENTARIU</button>
+              <button class="tab-btn" data-tab="subs-home">${shortName(h.name)}</button>
+              <button class="tab-btn" data-tab="subs-away">${shortName(a.name)}</button>
+              <button class="tab-btn" data-tab="stats">STATS</button>
+            </div>
+            <div class="tab-content" id="tab-content"></div>
+          </div>
+        </div>
+        <div id="debug-panel" class="debug-panel hidden"></div>
+      </div>`;
+    document.getElementById("play-btn").onclick = () => this.togglePlay();
+    document.getElementById("new-match-btn").onclick = () => { clearTimeout(this.timer); this.playing = false; this.renderSetup(); };
+    document.querySelectorAll(".speed-btn").forEach((b) => {
+      b.onclick = () => { this.speed = parseFloat(b.dataset.speed); this.highlightSpeed(); if (this.playing) this.restartTimer(); };
+    });
+    document.getElementById("debug-btn").onclick = () => { this.debugOn = !this.debugOn; this.renderDebug(); };
+    document.querySelectorAll(".tab-btn").forEach((b) => { b.onclick = () => this.setTab(b.dataset.tab); });
+    this.highlightSpeed();
+    this.setTab("commentary");
+    this.drawPitchBase();
+  },
+
+  highlightSpeed() {
+    document.querySelectorAll(".speed-btn").forEach((b) => b.classList.toggle("active", parseFloat(b.dataset.speed) === this.speed));
+  },
+
+  setTab(tab) {
+    this.activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    this.renderTabContent();
+  },
+
+  renderTabContent() {
+    const el = document.getElementById("tab-content");
+    if (!el) return;
+    if (this.activeTab === "commentary") {
+      el.innerHTML = `<div class="commentary-feed">${this.eventsShown.slice().reverse().map(commentaryLineHtml).join("")}</div>`;
+    } else if (this.activeTab === "subs-home") {
+      el.innerHTML = this.subsPanelHtml(this.home, "home");
+      this.wireSubsPanel("home");
+    } else if (this.activeTab === "subs-away") {
+      el.innerHTML = this.subsPanelHtml(this.away, "away");
+      this.wireSubsPanel("away");
+    } else if (this.activeTab === "stats") {
+      el.innerHTML = this.statsHtml();
+    }
+  },
+
+  subsPanelHtml(side, key) {
+    const rows = side.players.map((p) => `
+      <div class="player-row ${side.removed.has(p.name) ? "removed" : ""}">
+        <span class="p-pos">${p.position}</span><span class="p-name">${p.name}</span>
+        ${side.removed.has(p.name) ? '<span class="p-tag">AFARA</span>' : `<button class="sub-btn" data-out="${p.name}" data-side="${key}">SCHIMBA</button>`}
+      </div>`).join("");
+    const bench = side.bench.map((p) => `<div class="bench-row"><span class="p-pos">${p.position}</span><span class="p-name">${p.name}</span></div>`).join("");
+    return `
+      <div class="subs-used">Schimbari facute: ${side.subsUsed}</div>
+      <div class="subs-section-title">TITULARI</div>${rows}
+      <div class="subs-section-title">BANCA (${side.bench.length})</div>${bench || '<div class="bench-empty">Banca goala</div>'}
+    `;
+  },
+
+  wireSubsPanel(key) {
+    document.querySelectorAll(".sub-btn").forEach((btn) => {
+      btn.onclick = () => this.openSubPicker(key, btn.dataset.out);
+    });
+  },
+
+  async openSubPicker(sideKey, outName) {
+    const side = sideKey === "home" ? this.home : this.away;
+    const outPlayer = side.players.find((p) => p.name === outName);
+    const outIsGk = outPlayer.position === "GK";
+    const eligibleBench = side.bench
+      .map((p, originalIdx) => ({ ...p, originalIdx }))
+      .filter((p) => (p.position === "GK") === outIsGk);
+
+    if (eligibleBench.length === 0) {
+      alert(outIsGk ? "Nu mai e niciun portar de rezerva pe banca." : "Nu mai sunt jucatori de camp pe banca.");
+      return;
+    }
+    const choice = eligibleBench.map((p, i) => `${i + 1}. ${p.name} (${p.position})`).join("\n");
+    const answer = prompt(`Cine intra in locul lui ${outName}?\n\n${choice}\n\nScrie numarul:`);
+    const pick = parseInt(answer, 10) - 1;
+    if (isNaN(pick) || pick < 0 || pick >= eligibleBench.length) return;
+    const idx = eligibleBench[pick].originalIdx;
+
+    try {
+      const res = await fetch(`${API}/api/match/${this.matchId}/substitute`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ side: sideKey, out_name: outName, bench_index: idx }),
+      });
+      const data = await res.json();
+      if (data.error) { alert(data.error); return; }
+
+      const pIdx = side.players.findIndex((p) => p.name === outName);
+      if (pIdx !== -1) side.players[pIdx] = { ...side.players[pIdx], name: data.result.in, position: data.result.position };
+      side.bench = data.remaining_bench;
+      side.subsUsed += 1;
+
+      this.pushSystemLine(`⇄ Schimbare la ${side.name}: ${data.result.out} iese, ${data.result.in} intra.`);
+      this.renderTabContent();
+      this.updatePitch(this.lastEvent);
+    } catch (e) {
+      alert("Schimbarea a esuat - verifica conexiunea la server.");
+    }
+  },
+
+  statsHtml() {
+    const count = (side, pred) => this.eventsShown.filter((e) => e.acting_side === side && pred(e)).length;
+    const shots = (side) => this.eventsShown.filter((e) => e.type === "sut" && e.possessing_side === side).length;
+    const onTarget = (side) => this.eventsShown.filter((e) => e.type === "sut" && e.possessing_side === side && e.shot && e.shot.on_target).length;
+    const rows = [
+      ["Suturi", shots("home"), shots("away")],
+      ["Pe poarta", onTarget("home"), onTarget("away")],
+      ["Faulturi", count("home", (e) => e.type === "faul"), count("away", (e) => e.type === "faul")],
+      ["Galbene", count("home", (e) => e.yellow_card), count("away", (e) => e.yellow_card)],
+      ["Rosii", count("home", (e) => e.red_card), count("away", (e) => e.red_card)],
+      ["Accidentari", count("home", (e) => e.injury), count("away", (e) => e.injury)],
+    ];
+    return `<table class="stats-table">${rows.map((r) => `<tr><td>${r[1]}</td><td class="stat-label">${r[0]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+  },
+
+  togglePlay() {
+    this.playing = !this.playing;
+    document.getElementById("play-btn").textContent = this.playing ? "⏸" : "▶";
+    if (this.playing) this.restartTimer(); else clearTimeout(this.timer);
+  },
+
+  restartTimer() {
+    clearTimeout(this.timer);
+    if (!this.playing) return;
+    const delay = Math.max(25, Math.min(1600, 900 / this.speed));
+    this.timer = setTimeout(async () => { await this.tick(); if (this.playing) this.restartTimer(); }, delay);
+  },
+
+  async tick() {
+    if (!this.matchId || this.finished) { this.playing = false; return; }
+    let data;
+    try {
+      const res = await fetch(`${API}/api/match/${this.matchId}/step`, { method: "POST" });
+      data = await res.json();
+    } catch (e) {
+      this.playing = false;
+      this.pushSystemLine("Conexiunea la server s-a intrerupt.");
+      return;
+    }
+    const ev = data.event;
+    if (!ev) { this.playing = false; return; }
+    this.eventCounter += 1;
+    this.lastEvent = ev;
+
+    if (ev.type === "halftime") {
+      this.eventsShown.push({ type: "halftime", text: "--- PAUZA ---", minute_label: "PAUZA" });
+    } else {
+      this.eventsShown.push({ ...ev, text: commentaryFor(ev, this.commentaryRng, (s) => this.teamName(s)) });
+      document.getElementById("score-home").textContent = ev.home_score;
+      document.getElementById("score-away").textContent = ev.away_score;
+      document.getElementById("clock").textContent = ev.minute_label;
+      if (ev.sent_off_player) {
+        const side = ev.acting_side === "home" ? this.home : this.away;
+        side.removed.add(ev.sent_off_player);
+      }
+      this.updatePitch(ev);
+    }
+
+    if (this.activeTab === "commentary") this.renderTabContent();
+    this.renderDebug();
+
+    if (data.finished) {
+      this.finished = true; this.playing = false;
+      const btn = document.getElementById("play-btn");
+      if (btn) btn.textContent = "▶";
+      const hs = document.getElementById("score-home").textContent;
+      const as = document.getElementById("score-away").textContent;
+      this.pushSystemLine(`FLUIER FINAL: ${this.home.name} ${hs} - ${as} ${this.away.name}`);
+    }
+  },
+
+  pushSystemLine(text) {
+    this.eventsShown.push({ type: "system", text, minute_label: "" });
+    if (this.activeTab === "commentary") this.renderTabContent();
+  },
+
+
+  drawPitchBase() {
+    const svg = document.getElementById("pitch");
+    svg.innerHTML = `
+      <defs>
+        <pattern id="stripes" width="12.5" height="100" patternUnits="userSpaceOnUse">
+          <rect width="12.5" height="100" fill="var(--pitch-dark)"/>
+          <rect width="6.25" height="100" fill="var(--pitch-light)"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="100" height="100" fill="url(#stripes)" />
+      <rect x="1" y="4" width="98" height="92" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <line x1="50" y1="4" x2="50" y2="96" stroke="var(--line)" stroke-width="0.4"/>
+      <circle cx="50" cy="50" r="9" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <rect x="1" y="30" width="14" height="40" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <rect x="85" y="30" width="14" height="40" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <rect x="1" y="40" width="5" height="20" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <rect x="94" y="40" width="5" height="20" fill="none" stroke="var(--line)" stroke-width="0.4"/>
+      <g id="trail"></g>
+      <g id="home-players"></g>
+      <g id="away-players"></g>
+      <circle id="ball" cx="50" cy="50" r="1.3" fill="var(--accent)" stroke="#00000055" stroke-width="0.2"/>
+    `;
+  },
+
+  updatePitch(ev) {
+    if (!this.home) return;
+    this.renderSide("home-players", layoutSide(this.home, false), "home", ev);
+    this.renderSide("away-players", layoutSide(this.away, true), "away", ev);
+    const target = ev ? ballTargetFor(this, ev, this.eventCounter) : { x: 50, y: 50 };
+    this.animateBall(target, ev);
+  },
+
+  renderSide(groupId, layout, sideKey, ev) {
+    const g = document.getElementById(groupId);
+    if (!g) return;
+    const side = sideKey === "home" ? this.home : this.away;
+    const activeName = ev && ev.player;
+    g.innerHTML = layout.map((slot) => {
+      const isActive = ev && slot.player.name === activeName && ev.acting_side === sideKey;
+      const cls = ["player-mark"];
+      if (slot.sentOff) cls.push("sent-off");
+      if (isActive) cls.push(ev.is_goal ? "pulse-goal" : "pulse-active");
+      return `<g class="${cls.join(" ")}" transform="translate(${slot.x},${slot.y})">
+        <circle r="2.6" fill="${side.colors.primary}" stroke="${side.colors.secondary}" stroke-width="0.35"/>
+      </g>`;
+    }).join("");
+  },
+
+  animateBall(target, ev) {
+    const ball = document.getElementById("ball");
+    if (!ball) return;
+    ball.setAttribute("cx", target.x);
+    ball.setAttribute("cy", target.y);
+    this.trail.push({ x: target.x, y: target.y });
+    if (this.trail.length > 5) this.trail.shift();
+    const trailG = document.getElementById("trail");
+    if (trailG) {
+      trailG.innerHTML = this.trail.map((t, i) =>
+        `<circle cx="${t.x}" cy="${t.y}" r="${0.5 + i * 0.15}" fill="var(--accent)" opacity="${0.08 + i * 0.07}"/>`
+      ).join("");
+    }
+    if (ev && ev.is_goal) this.flashGoal();
+  },
+
+  flashGoal() {
+    const wrap = document.querySelector(".pitch-wrap");
+    if (!wrap) return;
+    const flash = document.createElement("div");
+    flash.className = "goal-flash";
+    wrap.appendChild(flash);
+    setTimeout(() => flash.remove(), 900);
+  },
+
+  renderDebug() {
+    const panel = document.getElementById("debug-panel");
+    if (!panel) return;
+    if (!this.debugOn || !this.lastEvent || !this.lastEvent.debug) { panel.classList.add("hidden"); return; }
+    panel.classList.remove("hidden");
+    const ev = this.lastEvent, d = ev.debug;
+    const probLines = Object.entries(d.event_probabilities).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `<span class="prob-item ${k === d.chosen_event_type ? "chosen" : ""}">${k}: ${(v * 100).toFixed(1)}%</span>`).join(" ");
+    panel.innerHTML = `
+      <div class="debug-title">DEBUG (din motorul Python real) — ${ev.minute_label} — zona: ${d.zone}</div>
+      <div class="debug-probs">${probLines}</div>
+      <div class="debug-ratings">
+        <span>${d.possession_team_name}: atac ${d.possession_ratings.attack.toFixed(1)} mijloc ${d.possession_ratings.midfield.toFixed(1)} aparare ${d.possession_ratings.defense.toFixed(1)}</span>
+      </div>
+    `;
+  },
+};
+
+function shortName(name) {
+  return name.length > 14 ? name.split(" ").map((w) => w[0]).join("") : name;
+}
+function commentaryLineHtml(e) {
+  const cls = e.type === "halftime" || e.type === "system" ? "line system" : "line" + (e.is_goal ? " goal-line" : "") + (e.red_card ? " red-line" : "");
+  return `<div class="${cls}"><span class="minute">${e.minute_label || ""}</span><span class="text">${e.text}</span></div>`;
+}
+
+window.addEventListener("DOMContentLoaded", () => App.init());
+window.App = App;
+
+</script>
+</body>
+</html>
