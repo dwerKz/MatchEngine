@@ -12,7 +12,7 @@ from football_sim.engine import (
     decide_next_event,
     generate_match_noise,
 )
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
 
 N_TRIALS = 1000
 

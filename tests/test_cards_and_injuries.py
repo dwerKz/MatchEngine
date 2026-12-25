@@ -5,19 +5,20 @@ import random
 
 import pytest
 
+from football_sim.engine.config import RATING_CEILING
 from football_sim.engine import EventType, compute_team_ratings, simulate_match
-from football_sim.engine.match_loop import (
+from football_sim.engine.discipline import (
     INJURY_PROBABILITY_FOUL,
     INJURY_PROBABILITY_TACKLE,
     RED_CARD_DIRECT_PROBABILITY,
     YELLOW_CARD_BASE_PROBABILITY,
-    _resolve_card,
-    _resolve_injury,
     _yellow_card_probability,
+    resolve_card as _resolve_card,
+    resolve_injury as _resolve_injury,
 )
-from football_sim.engine.probability_engine import EventOutcome, Zone
-from football_sim.engine.team_ratings import EMPTY_ZONE_FALLBACK_SCORE
-from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+from football_sim.engine.events import EventOutcome, Zone
+from football_sim.engine.ratings import EMPTY_ZONE_FALLBACK_SCORE
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 from football_sim.models import DefensiveLine, Mentality, Position, Pressing, TacticalInstructions, Tempo, Width
 from football_sim.presentation.commentary import (
     INJURY_TEMPLATES,
@@ -128,7 +129,7 @@ def test_injury_probability_foul_vs_tackle():
 
 
 def test_no_injury_on_other_event_types():
-    from football_sim.engine.probability_engine import EventType as ET
+    from football_sim.engine.events import EventType as ET
 
     player = STRONG_TEAM.players[5]
     advance_outcome = EventOutcome(
@@ -149,7 +150,7 @@ def test_excluding_all_players_in_a_zone_uses_fallback_score():
 
     lone_striker = next(p for p in WEAK_TEAM.players if p.position == Position.ST)
     ratings = compute_team_ratings(WEAK_TEAM, excluded_player_names=frozenset({lone_striker.name}))
-    assert 0 <= ratings.attack <= 100
+    assert 0 <= ratings.attack <= RATING_CEILING
 
 
 def test_excluding_players_never_crashes_ratings_computation():
@@ -157,7 +158,7 @@ def test_excluding_players_never_crashes_ratings_computation():
     all_outfield_names = frozenset(p.name for p in STRONG_TEAM.players if p.position != Position.GK)
     ratings = compute_team_ratings(STRONG_TEAM, excluded_player_names=all_outfield_names)
     for value in (ratings.attack, ratings.midfield, ratings.defense, ratings.possession):
-        assert 0 <= value <= 100
+        assert 0 <= value <= RATING_CEILING
 
 
 def test_red_card_match_still_completes_and_scores_are_valid():
@@ -228,8 +229,8 @@ def test_statistics_red_cards_and_injuries_match_manual_tally():
 
         manual_home_red = sum(1 for e in result.events if e.red_card and e.outcome.acting_team is result.home_team)
         manual_away_red = sum(1 for e in result.events if e.red_card and e.outcome.acting_team is result.away_team)
-        manual_home_injury = sum(1 for e in result.events if e.injury and e.outcome.acting_team is result.home_team)
-        manual_away_injury = sum(1 for e in result.events if e.injury and e.outcome.acting_team is result.away_team)
+        manual_home_injury = sum(1 for e in result.events if e.injury and e.injured_team is result.home_team)
+        manual_away_injury = sum(1 for e in result.events if e.injury and e.injured_team is result.away_team)
 
         assert stats.home.red_cards == manual_home_red
         assert stats.away.red_cards == manual_away_red

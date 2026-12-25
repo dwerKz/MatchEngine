@@ -3,7 +3,7 @@
 import pytest
 
 from football_sim.engine import EventType, simulate_match
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
 from football_sim.presentation.statistics import compute_match_statistics
 
 
@@ -89,23 +89,16 @@ def test_stronger_team_dominates_shots_much_more_than_possession():
 
 
     n = 60
-    home_possession_minutes = away_possession_minutes = 0.0
+    home_possession_total = 0.0
     home_shots_total = away_shots_total = 0
 
     for seed in range(n):
-        result = simulate_match(STRONG_TEAM, WEAK_TEAM, seed=seed)
-        stats = compute_match_statistics(result)
-        for event in result.events:
-            if event.possessing_team is result.home_team:
-                home_possession_minutes += event.duration_minutes
-            else:
-                away_possession_minutes += event.duration_minutes
+        stats = compute_match_statistics(simulate_match(STRONG_TEAM, WEAK_TEAM, seed=seed))
+        home_possession_total += stats.home.possession_pct
         home_shots_total += stats.home.shots
         away_shots_total += stats.away.shots
 
-    total_possession = home_possession_minutes + away_possession_minutes
-    home_possession_pct = 100 * home_possession_minutes / total_possession
-
+    home_possession_pct = home_possession_total / n
 
     assert 51.0 < home_possession_pct < 60.0
 

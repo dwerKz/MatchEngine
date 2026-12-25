@@ -3,7 +3,7 @@
 import sys
 
 from football_sim.engine import run_monte_carlo
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM, mirror_team, weaken_team
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM, mirror_team, weaken_team
 
 
 def _print_report(home_team, away_team, label: str, n: int) -> None:

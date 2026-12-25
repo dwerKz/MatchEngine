@@ -1,6 +1,7 @@
 
 
 import argparse
+import os
 import dataclasses
 import random
 import time
@@ -12,33 +13,10 @@ from football_sim.engine import (
     compute_team_ratings,
     run_monte_carlo,
     simulate_match,
+    season_odds,
+    simulate_season,
 )
-from football_sim.engine.team_ratings import ATTACK_POSITIONS, DEFENSE_POSITIONS, MIDFIELD_POSITIONS
-from football_sim.fixtures import (
-    AC_MILAN,
-    ARSENAL,
-    ATLETICO_MADRID,
-    BAYER_LEVERKUSEN,
-    BAYERN_MUNICH,
-    BENFICA,
-    BORUSSIA_DORTMUND,
-    CHELSEA,
-    FC_BARCELONA,
-    INTER_MILAN,
-    JUVENTUS,
-    LIVERPOOL,
-    MANCHESTER_CITY,
-    MANCHESTER_UNITED,
-    MEDIUM_TEAM,
-    NAPOLI,
-    NEWCASTLE_UNITED,
-    PSG,
-    RB_LEIPZIG,
-    REAL_MADRID,
-    STRONG_TEAM,
-    TOTTENHAM,
-    WEAK_TEAM,
-)
+from football_sim.engine.ratings import ATTACK_POSITIONS, DEFENSE_POSITIONS, MIDFIELD_POSITIONS
 from football_sim.models import (
     DefensiveLine,
     FormationType,
@@ -58,32 +36,8 @@ from football_sim.presentation import (
     format_stats_table,
     generate_match_commentary,
 )
-
-TEAM_CHOICES = {
-    "atlas": STRONG_TEAM,
-    "speranta": MEDIUM_TEAM,
-    "fulger": WEAK_TEAM,
-    "barcelona": FC_BARCELONA,
-    "real": REAL_MADRID,
-    "city": MANCHESTER_CITY,
-    "liverpool": LIVERPOOL,
-    "arsenal": ARSENAL,
-    "united": MANCHESTER_UNITED,
-    "chelsea": CHELSEA,
-    "bayern": BAYERN_MUNICH,
-    "dortmund": BORUSSIA_DORTMUND,
-    "psg": PSG,
-    "inter": INTER_MILAN,
-    "milan": AC_MILAN,
-    "juventus": JUVENTUS,
-    "napoli": NAPOLI,
-    "atletico": ATLETICO_MADRID,
-    "tottenham": TOTTENHAM,
-    "leverkusen": BAYER_LEVERKUSEN,
-    "newcastle": NEWCASTLE_UNITED,
-    "leipzig": RB_LEIPZIG,
-    "benfica": BENFICA,
-}
+from football_sim.teams import LEAGUE_20
+from football_sim.teams import TEAMS as TEAM_CHOICES
 
 _CATEGORY_ORDER = {
     **{p: 0 for p in DEFENSE_POSITIONS},
@@ -159,7 +113,7 @@ def _add_team_args(parser: argparse.ArgumentParser, side: str, default: str) -> 
 def _add_tactic_change_args(parser: argparse.ArgumentParser, side: str) -> None:
     role = "gazda" if side == "home" else "oaspete"
     parser.add_argument(f"--{side}-change-minute", type=float, default=None,
-                         help=f"minutul (0-90+) la care {role} isi schimba tactica (Prompt 9)")
+                         help=f"minutul (0-90+) la care {role} isi schimba tactica")
     parser.add_argument(f"--{side}-change-mentality", choices=[m.value for m in Mentality], default=None)
     parser.add_argument(f"--{side}-change-pressing", choices=[p.value for p in Pressing], default=None)
     parser.add_argument(f"--{side}-change-tempo", choices=[t.value for t in Tempo], default=None)
@@ -180,6 +134,28 @@ def _build_tactic_change(args: argparse.Namespace, side: str, base_tactics: Tact
         getattr(args, f"{side}_change_defensive_line"),
     )
     return TacticChange(minute=minute, side=side, tactics=new_tactics)
+
+
+def cmd_season(args: argparse.Namespace) -> None:
+    if args.seasons == 1:
+        print(f"\n{'':>3} {'Echipa':22} {'M':>3} {'V':>3} {'E':>3} {'I':>3} {'GM':>4} {'GP':>4} {'Pct':>4}")
+        for place, row in enumerate(simulate_season(LEAGUE_20, seed=args.seed), start=1):
+            print(
+                f"{place:>3} {row.team:22} {row.played:>3} {row.won:>3} {row.drawn:>3} {row.lost:>3} "
+                f"{row.goals_for:>4} {row.goals_against:>4} {row.points:>4}"
+            )
+        return
+    print(f"\n  {args.seasons} sezoane, {args.jobs} procese...")
+    print(f"\n  {'Echipa':22} {'Titlu %':>8} {'Top 4 %':>8} {'Puncte':>7}")
+    for odds in season_odds(LEAGUE_20, args.seasons, seed=args.seed, jobs=args.jobs):
+        print(f"  {odds.team:22} {odds.title_pct:>8.1f} {odds.top_four_pct:>8.1f} {odds.average_points:>7.1f}")
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("trebuie sa fie cel putin 1")
+    return value
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -203,10 +179,19 @@ def build_parser() -> argparse.ArgumentParser:
              "index numeric (0-based, in jurnalul complet) sau 'goal' pentru primul gol al meciului",
     )
 
+    season_parser = subparsers.add_parser(
+        "season", help="simuleaza un campionat tur-retur cu cele 20 de cluburi"
+    )
+    season_parser.add_argument("-n", "--seasons", type=_positive_int, default=1,
+                               help="1 afiseaza clasamentul; mai multe afiseaza sansele la titlu")
+    season_parser.add_argument("--seed", type=int, default=None)
+    season_parser.add_argument("--jobs", type=_positive_int, default=os.cpu_count() or 1,
+                               help="procese in paralel")
+
     mc_parser = subparsers.add_parser("montecarlo", help="ruleaza acelasi meci de N ori si agrega rezultatele")
     _add_team_args(mc_parser, "home", default="atlas")
     _add_team_args(mc_parser, "away", default="fulger")
-    mc_parser.add_argument("-n", "--trials", type=int, default=DEFAULT_TRIALS, help=f"numar de simulari (implicit {DEFAULT_TRIALS})")
+    mc_parser.add_argument("-n", "--trials", type=_positive_int, default=DEFAULT_TRIALS, help=f"numar de simulari (implicit {DEFAULT_TRIALS})")
     mc_parser.add_argument("--seed", type=int, default=None, help="seed master pentru reproductibilitate")
     mc_parser.add_argument("--top", type=int, default=8, help="cate scoruri exacte sa afiseze (implicit 8)")
 
@@ -285,14 +270,17 @@ def cmd_match(args: argparse.Namespace) -> None:
     for line in format_stats_table(stats):
         print(line)
 
-    if result.home_players_sent_off or result.away_players_sent_off:
-        print()
-        if result.home_players_sent_off:
-            print(f"  {home_team.name} a ramas cu {11 - len(result.home_players_sent_off)} jucatori: "
-                  f"{', '.join(sorted(result.home_players_sent_off))}")
-        if result.away_players_sent_off:
-            print(f"  {away_team.name} a ramas cu {11 - len(result.away_players_sent_off)} jucatori: "
-                  f"{', '.join(sorted(result.away_players_sent_off))}")
+    for team, sent_off, injured, on_pitch in (
+        (home_team, result.home_players_sent_off, result.home_players_injured, result.home_players_on_pitch),
+        (away_team, result.away_players_sent_off, result.away_players_injured, result.away_players_on_pitch),
+    ):
+        parts = [
+            f"{label} {', '.join(sorted(names))}"
+            for label, names in (("eliminati:", sent_off), ("accidentati:", injured))
+            if names
+        ]
+        if parts:
+            print(f"\n  {team.name}: {'; '.join(parts)}; a terminat cu {on_pitch} jucatori")
 
     if args.debug is not None:
         target = _resolve_debug_target(result.events, args.debug)
@@ -339,6 +327,8 @@ def main(argv: list[str] | None = None) -> None:
         cmd_match(args)
     elif args.command == "montecarlo":
         cmd_montecarlo(args)
+    elif args.command == "season":
+        cmd_season(args)
 
 
 if __name__ == "__main__":

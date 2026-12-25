@@ -3,9 +3,9 @@
 import pytest
 
 from football_sim.engine import EventType, REGULATION_HALF_MINUTES, simulate_match
-from football_sim.engine.match_loop import MatchEvent, _compute_stoppage_minutes
-from football_sim.engine.probability_engine import EventOutcome, Zone
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
+from football_sim.engine.match import MatchEvent, _compute_stoppage_minutes
+from football_sim.engine.events import EventOutcome, Zone
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
 
 
 def _dummy_outcome(event_type, team, shot=None):
@@ -82,7 +82,7 @@ def test_score_only_increases_and_matches_goal_events():
     home_goals = away_goals = 0
     prev_home = prev_away = 0
     for event in result.events:
-        if event.outcome.event_type == EventType.SHOT and event.outcome.shot and event.outcome.shot.goal:
+        if event.outcome.shot and event.outcome.shot.goal:
             if event.outcome.acting_team is result.home_team:
                 home_goals += 1
             else:
@@ -168,7 +168,7 @@ def test_stronger_team_scores_more_on_average_across_many_matches():
 
 
 def test_evenly_matched_teams_produce_reasonable_scorelines():
-    from football_sim.fixtures import mirror_team
+    from football_sim.teams import mirror_team
 
     away_clone = mirror_team(MEDIUM_TEAM)
     n = 30

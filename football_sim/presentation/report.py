@@ -2,7 +2,7 @@
 
 import random
 
-from football_sim.engine.match_loop import MatchResult
+from football_sim.engine.match import MatchResult
 from football_sim.presentation.commentary import generate_match_commentary
 from football_sim.presentation.statistics import MatchStatistics, compute_match_statistics
 

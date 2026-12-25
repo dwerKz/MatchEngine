@@ -5,7 +5,7 @@ import itertools
 import pytest
 
 from football_sim.cli import main, remap_formation
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
 from football_sim.models import FormationType, Position
 
 
@@ -151,15 +151,21 @@ def test_match_command_tactic_change_reproducible_with_seed(capsys):
 
 
 def test_match_command_shows_sent_off_summary_when_applicable(capsys):
-    main(["match", "--seed", "49"])
+    from football_sim.engine import simulate_match
+    from football_sim.teams import STRONG_TEAM, WEAK_TEAM
+
+    def has_red_card(seed):
+        return any(e.red_card for e in simulate_match(STRONG_TEAM, WEAK_TEAM, seed=seed).events)
+
+    main(["match", "--seed", str(next(seed for seed in range(100) if has_red_card(seed)))])
     out = capsys.readouterr().out
-    assert "a ramas cu 10 jucatori" in out
+    assert "a terminat cu" in out
 
 
 def test_match_command_no_sent_off_summary_when_nobody_sent_off(capsys):
 
     from football_sim.engine import simulate_match
-    from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+    from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 
     clean_seed = next(
         seed for seed in range(30)
@@ -168,4 +174,4 @@ def test_match_command_no_sent_off_summary_when_nobody_sent_off(capsys):
     )
     main(["match", "--seed", str(clean_seed)])
     out = capsys.readouterr().out
-    assert "a ramas cu" not in out
+    assert "eliminati:" not in out

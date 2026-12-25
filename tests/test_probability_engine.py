@@ -5,6 +5,7 @@ from collections import Counter
 
 import pytest
 
+from football_sim.engine.config import RATING_CEILING
 from football_sim.engine import (
     EventType,
     MatchState,
@@ -15,14 +16,14 @@ from football_sim.engine import (
     generate_match_noise,
     sigmoid,
 )
-from football_sim.engine.probability_engine import (
+from football_sim.engine.events import (
     HOME_ADVANTAGE_BONUS,
     _event_probabilities,
     _flip_zone,
     _next_state,
 )
-from football_sim.engine.team_ratings import TeamRatings
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
+from football_sim.engine.ratings import TeamRatings
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM
 
 
 def _state(zone, poss_team, poss_ratings, other_team, other_ratings):
@@ -127,10 +128,10 @@ def test_home_advantage_shifts_ratings_by_fixed_bonus():
     assert home.attack - away.attack == pytest.approx(HOME_ADVANTAGE_BONUS)
 
 
-def test_effective_ratings_clamp_at_100():
-    base = TeamRatings(attack=99, midfield=99, defense=99, possession=99)
+def test_effective_ratings_clamp_at_the_ceiling():
+    base = TeamRatings(attack=149, midfield=149, defense=149, possession=149)
     ratings = compute_effective_ratings(base, is_home=True, match_noise=10.0)
-    assert ratings.attack == 100.0
+    assert ratings.attack == RATING_CEILING
 
 
 def test_match_noise_is_reproducible_with_same_seed():
@@ -184,7 +185,7 @@ def test_shooter_selection_favors_higher_finishing():
 def test_elite_finisher_scores_more_than_weak_finisher_against_same_defense():
 
 
-    from football_sim.engine.probability_engine import _resolve_shot
+    from football_sim.engine.events import _resolve_shot
 
     state = _state(Zone.ATTACK, STRONG_TEAM, STRONG_RATINGS, WEAK_TEAM, WEAK_RATINGS)
     elite_shooter = next(p for p in STRONG_TEAM.players if p.name == "V. Marin")

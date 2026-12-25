@@ -1,0 +1,439 @@
+[
+  {
+    "key": "atlas", "name": "FC Atlas", "group": "demo",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#2563EB", "#FFFFFF"],
+    "players": [
+      {"name": "I. Barbu", "position": "GK", "speed": 12, "passing": 14, "reflexes": 18, "placement": 18, "positioning": 17, "stamina": 15, "strength": 15, "vision": 13},
+      {"name": "A. Sandu", "position": "LB", "speed": 17, "passing": 15, "finishing": 9, "tackling": 16, "positioning": 16, "stamina": 17, "strength": 14, "vision": 14},
+      {"name": "M. Dinu", "position": "CB", "speed": 14, "passing": 15, "finishing": 6, "tackling": 18, "positioning": 18, "stamina": 16, "strength": 17, "vision": 13},
+      {"name": "R. Toma", "position": "CB", "speed": 13, "passing": 14, "finishing": 6, "tackling": 17, "positioning": 17, "stamina": 15, "strength": 18, "vision": 12},
+      {"name": "C. Vasilescu", "position": "RB", "speed": 18, "passing": 15, "finishing": 10, "tackling": 16, "positioning": 16, "stamina": 17, "strength": 14, "vision": 14},
+      {"name": "G. Petrescu", "position": "CDM", "speed": 14, "passing": 17, "finishing": 10, "tackling": 17, "positioning": 17, "stamina": 17, "strength": 15, "vision": 16},
+      {"name": "S. Ionescu", "position": "CM", "speed": 15, "passing": 18, "finishing": 13, "tackling": 14, "positioning": 15, "stamina": 16, "strength": 13, "vision": 18},
+      {"name": "D. Radu", "position": "CM", "speed": 15, "passing": 17, "finishing": 12, "tackling": 15, "positioning": 15, "stamina": 17, "strength": 14, "vision": 17},
+      {"name": "T. Enache", "position": "LW", "speed": 19, "passing": 15, "finishing": 16, "tackling": 8, "positioning": 14, "stamina": 16, "strength": 11, "vision": 15},
+      {"name": "V. Marin", "position": "ST", "speed": 17, "passing": 13, "finishing": 19, "tackling": 6, "positioning": 17, "stamina": 15, "strength": 15, "vision": 14},
+      {"name": "B. Constantin", "position": "RW", "speed": 18, "passing": 15, "finishing": 15, "tackling": 8, "positioning": 14, "stamina": 16, "strength": 11, "vision": 15}
+    ]
+  },
+  {
+    "key": "speranta", "name": "CS Speranta", "group": "demo",
+    "formation": "4-4-2",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#16A34A", "#FFFFFF"],
+    "players": [
+      {"name": "F. Neagu", "position": "GK", "speed": 9, "passing": 11, "reflexes": 13, "placement": 13, "positioning": 12, "stamina": 12, "strength": 12, "vision": 10},
+      {"name": "P. Oprea", "position": "LB", "speed": 13, "passing": 11, "finishing": 7, "tackling": 12, "positioning": 12, "stamina": 13, "strength": 11, "vision": 10},
+      {"name": "L. Stanciu", "position": "CB", "speed": 10, "passing": 11, "finishing": 5, "tackling": 13, "positioning": 13, "stamina": 12, "strength": 13, "vision": 10},
+      {"name": "H. Matei", "position": "CB", "speed": 10, "passing": 10, "finishing": 5, "tackling": 13, "positioning": 13, "stamina": 11, "strength": 14, "vision": 9},
+      {"name": "N. Popescu", "position": "RB", "speed": 13, "passing": 11, "finishing": 7, "tackling": 12, "positioning": 12, "stamina": 13, "strength": 11, "vision": 10},
+      {"name": "E. Marinescu", "position": "LM", "speed": 14, "passing": 12, "finishing": 10, "tackling": 9, "positioning": 11, "stamina": 13, "strength": 10, "vision": 12},
+      {"name": "O. Ciobanu", "position": "CM", "speed": 11, "passing": 13, "finishing": 9, "tackling": 11, "positioning": 12, "stamina": 13, "strength": 11, "vision": 13},
+      {"name": "S. Anghel", "position": "CM", "speed": 11, "passing": 13, "finishing": 9, "tackling": 11, "positioning": 12, "stamina": 13, "strength": 11, "vision": 13},
+      {"name": "I. Lungu", "position": "RM", "speed": 14, "passing": 12, "finishing": 10, "tackling": 9, "positioning": 11, "stamina": 13, "strength": 10, "vision": 12},
+      {"name": "A. Dobre", "position": "ST", "speed": 13, "passing": 10, "finishing": 14, "tackling": 6, "positioning": 13, "stamina": 12, "strength": 12, "vision": 10},
+      {"name": "C. Iordache", "position": "ST", "speed": 13, "passing": 10, "finishing": 13, "tackling": 6, "positioning": 13, "stamina": 12, "strength": 12, "vision": 10}
+    ]
+  },
+  {
+    "key": "fulger", "name": "AS Fulger", "group": "demo",
+    "formation": "4-2-3-1",
+    "tactics": {"mentality": "defensiva", "pressing": "jos", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#EAB308", "#111111"],
+    "players": [
+      {"name": "M. Croitoru", "position": "GK", "speed": 6, "passing": 7, "reflexes": 9, "placement": 8, "positioning": 8, "stamina": 9, "strength": 8, "vision": 6},
+      {"name": "V. Nistor", "position": "LB", "speed": 9, "passing": 7, "finishing": 4, "tackling": 8, "positioning": 7, "stamina": 9, "strength": 7, "vision": 6},
+      {"name": "D. Filip", "position": "CB", "speed": 6, "passing": 7, "finishing": 3, "tackling": 9, "positioning": 9, "stamina": 8, "strength": 9, "vision": 6},
+      {"name": "A. Pavel", "position": "CB", "speed": 6, "passing": 6, "finishing": 3, "tackling": 9, "positioning": 8, "stamina": 8, "strength": 10, "vision": 5},
+      {"name": "R. Coman", "position": "RB", "speed": 9, "passing": 7, "finishing": 4, "tackling": 8, "positioning": 7, "stamina": 9, "strength": 7, "vision": 6},
+      {"name": "T. Grigore", "position": "CDM", "speed": 7, "passing": 8, "finishing": 5, "tackling": 9, "positioning": 8, "stamina": 9, "strength": 8, "vision": 8},
+      {"name": "S. Barbu", "position": "CDM", "speed": 7, "passing": 8, "finishing": 5, "tackling": 9, "positioning": 8, "stamina": 9, "strength": 8, "vision": 8},
+      {"name": "B. Dumitrescu", "position": "LM", "speed": 10, "passing": 8, "finishing": 6, "tackling": 5, "positioning": 6, "stamina": 9, "strength": 6, "vision": 7},
+      {"name": "F. Necula", "position": "CAM", "speed": 8, "passing": 9, "finishing": 8, "tackling": 5, "positioning": 7, "stamina": 8, "strength": 6, "vision": 10},
+      {"name": "G. Stoica", "position": "RM", "speed": 10, "passing": 8, "finishing": 6, "tackling": 5, "positioning": 6, "stamina": 9, "strength": 6, "vision": 7},
+      {"name": "I. Mocanu", "position": "ST", "speed": 9, "passing": 6, "finishing": 10, "tackling": 3, "positioning": 8, "stamina": 8, "strength": 8, "vision": 6}
+    ]
+  },
+  {
+    "key": "barcelona", "name": "FC Barcelona", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#A50044", "#004D98"],
+    "players": [
+      {"name": "J. Garcia", "position": "GK", "speed": 11, "passing": 13, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 14, "strength": 14, "vision": 12},
+      {"name": "A. Balde", "position": "LB", "speed": 19, "passing": 14, "finishing": 10, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 12, "vision": 13},
+      {"name": "R. Araujo", "position": "CB", "speed": 16, "passing": 13, "finishing": 6, "tackling": 18, "positioning": 17, "stamina": 16, "strength": 18, "vision": 12},
+      {"name": "P. Cubarsi", "position": "CB", "speed": 14, "passing": 15, "finishing": 5, "tackling": 17, "positioning": 18, "stamina": 15, "strength": 14, "vision": 14},
+      {"name": "J. Kounde", "position": "RB", "speed": 17, "passing": 15, "finishing": 8, "tackling": 17, "positioning": 16, "stamina": 16, "strength": 15, "vision": 13},
+      {"name": "F. de Jong", "position": "CDM", "speed": 14, "passing": 18, "finishing": 11, "tackling": 15, "positioning": 16, "stamina": 17, "strength": 13, "vision": 17},
+      {"name": "Pedri", "position": "CM", "speed": 15, "passing": 19, "finishing": 13, "tackling": 12, "positioning": 16, "stamina": 18, "strength": 10, "vision": 19},
+      {"name": "Gavi", "position": "CM", "speed": 16, "passing": 16, "finishing": 12, "tackling": 15, "positioning": 14, "stamina": 19, "strength": 12, "vision": 15},
+      {"name": "Raphinha", "position": "LW", "speed": 18, "passing": 15, "finishing": 17, "tackling": 9, "positioning": 15, "stamina": 16, "strength": 13, "vision": 15},
+      {"name": "R. Lewandowski", "position": "ST", "speed": 14, "passing": 14, "finishing": 20, "tackling": 5, "positioning": 19, "stamina": 14, "strength": 16, "vision": 15},
+      {"name": "Lamine Yamal", "position": "RW", "speed": 18, "passing": 17, "finishing": 17, "tackling": 8, "positioning": 16, "stamina": 15, "strength": 10, "vision": 18}
+    ]
+  },
+  {
+    "key": "real", "name": "Real Madrid", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#FEBE10", "#1A1A2E"],
+    "players": [
+      {"name": "T. Courtois", "position": "GK", "speed": 10, "passing": 13, "reflexes": 19, "placement": 17, "positioning": 18, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "A. Carreras", "position": "LB", "speed": 16, "passing": 13, "finishing": 8, "tackling": 15, "positioning": 14, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "E. Militao", "position": "CB", "speed": 16, "passing": 13, "finishing": 6, "tackling": 17, "positioning": 17, "stamina": 16, "strength": 17, "vision": 12},
+      {"name": "A. Rudiger", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 18, "positioning": 17, "stamina": 15, "strength": 18, "vision": 13},
+      {"name": "D. Carvajal", "position": "RB", "speed": 15, "passing": 15, "finishing": 9, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 14, "vision": 14},
+      {"name": "A. Tchouameni", "position": "CDM", "speed": 14, "passing": 16, "finishing": 10, "tackling": 18, "positioning": 17, "stamina": 17, "strength": 17, "vision": 15},
+      {"name": "F. Valverde", "position": "CM", "speed": 18, "passing": 16, "finishing": 14, "tackling": 16, "positioning": 15, "stamina": 19, "strength": 15, "vision": 15},
+      {"name": "J. Bellingham", "position": "CM", "speed": 16, "passing": 17, "finishing": 16, "tackling": 14, "positioning": 17, "stamina": 18, "strength": 15, "vision": 17},
+      {"name": "Vinicius Jr.", "position": "LW", "speed": 20, "passing": 14, "finishing": 17, "tackling": 6, "positioning": 16, "stamina": 16, "strength": 12, "vision": 15},
+      {"name": "K. Mbappe", "position": "ST", "speed": 20, "passing": 14, "finishing": 20, "tackling": 5, "positioning": 18, "stamina": 15, "strength": 13, "vision": 15},
+      {"name": "Rodrygo", "position": "RW", "speed": 17, "passing": 15, "finishing": 16, "tackling": 8, "positioning": 15, "stamina": 16, "strength": 12, "vision": 15}
+    ]
+  },
+  {
+    "key": "city", "name": "Manchester City", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "normal", "width": "lat", "defensive_line": "inalta"},
+    "colors": ["#6CABDD", "#1C2C5B"],
+    "players": [
+      {"name": "G. Donnarumma", "position": "GK", "speed": 10, "passing": 14, "reflexes": 18, "placement": 16, "positioning": 17, "stamina": 14, "strength": 15, "vision": 13},
+      {"name": "J. Gvardiol", "position": "LB", "speed": 16, "passing": 15, "finishing": 8, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 15, "vision": 13},
+      {"name": "Ruben Dias", "position": "CB", "speed": 15, "passing": 15, "finishing": 6, "tackling": 18, "positioning": 18, "stamina": 16, "strength": 16, "vision": 14},
+      {"name": "J. Stones", "position": "CB", "speed": 13, "passing": 16, "finishing": 6, "tackling": 16, "positioning": 16, "stamina": 14, "strength": 14, "vision": 15},
+      {"name": "Matheus Nunes", "position": "RB", "speed": 16, "passing": 15, "finishing": 9, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 14, "vision": 13},
+      {"name": "Rodri", "position": "CDM", "speed": 13, "passing": 18, "finishing": 12, "tackling": 17, "positioning": 18, "stamina": 17, "strength": 15, "vision": 18},
+      {"name": "B. Silva", "position": "CM", "speed": 15, "passing": 18, "finishing": 13, "tackling": 13, "positioning": 15, "stamina": 17, "strength": 10, "vision": 18},
+      {"name": "T. Reijnders", "position": "CM", "speed": 15, "passing": 17, "finishing": 14, "tackling": 13, "positioning": 15, "stamina": 17, "strength": 12, "vision": 16},
+      {"name": "J. Doku", "position": "LW", "speed": 20, "passing": 13, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 16, "strength": 13, "vision": 13},
+      {"name": "E. Haaland", "position": "ST", "speed": 18, "passing": 11, "finishing": 20, "tackling": 5, "positioning": 19, "stamina": 15, "strength": 19, "vision": 12},
+      {"name": "P. Foden", "position": "RW", "speed": 16, "passing": 16, "finishing": 16, "tackling": 10, "positioning": 15, "stamina": 16, "strength": 11, "vision": 16}
+    ]
+  },
+  {
+    "key": "liverpool", "name": "Liverpool", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "lat", "defensive_line": "inalta"},
+    "colors": ["#C8102E", "#F6EB61"],
+    "players": [
+      {"name": "Alisson", "position": "GK", "speed": 11, "passing": 15, "reflexes": 18, "placement": 16, "positioning": 17, "stamina": 14, "strength": 14, "vision": 13},
+      {"name": "M. Kerkez", "position": "LB", "speed": 17, "passing": 14, "finishing": 8, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 13, "vision": 12},
+      {"name": "Virgil van Dijk", "position": "CB", "speed": 14, "passing": 16, "finishing": 7, "tackling": 18, "positioning": 19, "stamina": 15, "strength": 18, "vision": 15},
+      {"name": "J. Gomez", "position": "CB", "speed": 15, "passing": 14, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 16, "strength": 15, "vision": 12},
+      {"name": "J. Frimpong", "position": "RB", "speed": 19, "passing": 13, "finishing": 9, "tackling": 14, "positioning": 13, "stamina": 17, "strength": 12, "vision": 12},
+      {"name": "R. Gravenberch", "position": "CDM", "speed": 15, "passing": 16, "finishing": 10, "tackling": 15, "positioning": 16, "stamina": 17, "strength": 14, "vision": 15},
+      {"name": "A. Mac Allister", "position": "CM", "speed": 14, "passing": 17, "finishing": 13, "tackling": 14, "positioning": 15, "stamina": 17, "strength": 12, "vision": 17},
+      {"name": "D. Szoboszlai", "position": "CM", "speed": 15, "passing": 16, "finishing": 14, "tackling": 13, "positioning": 14, "stamina": 17, "strength": 13, "vision": 16},
+      {"name": "C. Gakpo", "position": "LW", "speed": 16, "passing": 14, "finishing": 15, "tackling": 8, "positioning": 15, "stamina": 15, "strength": 14, "vision": 14},
+      {"name": "A. Isak", "position": "ST", "speed": 17, "passing": 13, "finishing": 18, "tackling": 5, "positioning": 17, "stamina": 14, "strength": 13, "vision": 14},
+      {"name": "F. Wirtz", "position": "RW", "speed": 16, "passing": 17, "finishing": 16, "tackling": 8, "positioning": 15, "stamina": 16, "strength": 11, "vision": 18}
+    ]
+  },
+  {
+    "key": "arsenal", "name": "Arsenal", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "normal", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#EF0107", "#FFFFFF"],
+    "players": [
+      {"name": "D. Raya", "position": "GK", "speed": 10, "passing": 16, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 14, "strength": 13, "vision": 14},
+      {"name": "R. Calafiori", "position": "LB", "speed": 16, "passing": 15, "finishing": 8, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 14, "vision": 13},
+      {"name": "W. Saliba", "position": "CB", "speed": 16, "passing": 15, "finishing": 5, "tackling": 18, "positioning": 18, "stamina": 16, "strength": 17, "vision": 13},
+      {"name": "Gabriel Magalhaes", "position": "CB", "speed": 14, "passing": 13, "finishing": 8, "tackling": 18, "positioning": 17, "stamina": 15, "strength": 18, "vision": 12},
+      {"name": "B. White", "position": "RB", "speed": 15, "passing": 15, "finishing": 7, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 13, "vision": 14},
+      {"name": "D. Rice", "position": "CDM", "speed": 15, "passing": 16, "finishing": 10, "tackling": 18, "positioning": 17, "stamina": 18, "strength": 16, "vision": 16},
+      {"name": "M. Odegaard", "position": "CM", "speed": 14, "passing": 18, "finishing": 14, "tackling": 11, "positioning": 15, "stamina": 16, "strength": 10, "vision": 18},
+      {"name": "M. Merino", "position": "CM", "speed": 13, "passing": 15, "finishing": 12, "tackling": 14, "positioning": 14, "stamina": 16, "strength": 14, "vision": 14},
+      {"name": "G. Martinelli", "position": "LW", "speed": 18, "passing": 13, "finishing": 15, "tackling": 8, "positioning": 14, "stamina": 16, "strength": 12, "vision": 13},
+      {"name": "V. Gyokeres", "position": "ST", "speed": 16, "passing": 12, "finishing": 18, "tackling": 6, "positioning": 17, "stamina": 15, "strength": 17, "vision": 13},
+      {"name": "B. Saka", "position": "RW", "speed": 17, "passing": 16, "finishing": 17, "tackling": 9, "positioning": 16, "stamina": 16, "strength": 12, "vision": 16}
+    ]
+  },
+  {
+    "key": "united", "name": "Manchester United", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#DA291C", "#FBE122"],
+    "players": [
+      {"name": "A. Bayindir", "position": "GK", "speed": 10, "passing": 13, "reflexes": 14, "placement": 13, "positioning": 14, "stamina": 13, "strength": 13, "vision": 11},
+      {"name": "N. Mazraoui", "position": "LB", "speed": 15, "passing": 13, "finishing": 7, "tackling": 14, "positioning": 13, "stamina": 15, "strength": 13, "vision": 12},
+      {"name": "L. Martinez", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 15, "vision": 12},
+      {"name": "M. de Ligt", "position": "CB", "speed": 13, "passing": 13, "finishing": 6, "tackling": 16, "positioning": 16, "stamina": 14, "strength": 17, "vision": 12},
+      {"name": "D. Dalot", "position": "RB", "speed": 15, "passing": 13, "finishing": 7, "tackling": 14, "positioning": 13, "stamina": 15, "strength": 13, "vision": 12},
+      {"name": "M. Ugarte", "position": "CDM", "speed": 13, "passing": 13, "finishing": 8, "tackling": 17, "positioning": 15, "stamina": 16, "strength": 14, "vision": 13},
+      {"name": "K. Mainoo", "position": "CM", "speed": 14, "passing": 15, "finishing": 11, "tackling": 13, "positioning": 13, "stamina": 15, "strength": 11, "vision": 15},
+      {"name": "B. Fernandes", "position": "CM", "speed": 13, "passing": 17, "finishing": 15, "tackling": 11, "positioning": 14, "stamina": 16, "strength": 11, "vision": 18},
+      {"name": "Amad Diallo", "position": "LW", "speed": 16, "passing": 13, "finishing": 13, "tackling": 8, "positioning": 13, "stamina": 15, "strength": 11, "vision": 13},
+      {"name": "M. Cunha", "position": "ST", "speed": 15, "passing": 12, "finishing": 15, "tackling": 7, "positioning": 15, "stamina": 15, "strength": 14, "vision": 13},
+      {"name": "A. Garnacho", "position": "RW", "speed": 17, "passing": 12, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 11, "vision": 12}
+    ]
+  },
+  {
+    "key": "chelsea", "name": "Chelsea", "group": "club",
+    "formation": "4-2-3-1",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#034694", "#FFFFFF"],
+    "players": [
+      {"name": "R. Sanchez", "position": "GK", "speed": 10, "passing": 14, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 13, "vision": 12},
+      {"name": "M. Cucurella", "position": "LB", "speed": 15, "passing": 14, "finishing": 7, "tackling": 16, "positioning": 14, "stamina": 17, "strength": 13, "vision": 13},
+      {"name": "L. Colwill", "position": "CB", "speed": 14, "passing": 14, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 15, "vision": 12},
+      {"name": "W. Fofana", "position": "CB", "speed": 15, "passing": 12, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 16, "vision": 11},
+      {"name": "R. James", "position": "RB", "speed": 15, "passing": 16, "finishing": 10, "tackling": 15, "positioning": 14, "stamina": 15, "strength": 13, "vision": 15},
+      {"name": "M. Caicedo", "position": "CDM", "speed": 15, "passing": 15, "finishing": 9, "tackling": 17, "positioning": 16, "stamina": 17, "strength": 15, "vision": 14},
+      {"name": "E. Fernandez", "position": "CDM", "speed": 13, "passing": 16, "finishing": 11, "tackling": 15, "positioning": 15, "stamina": 16, "strength": 13, "vision": 16},
+      {"name": "P. Neto", "position": "LM", "speed": 17, "passing": 13, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 11, "vision": 13},
+      {"name": "C. Palmer", "position": "CAM", "speed": 14, "passing": 17, "finishing": 17, "tackling": 8, "positioning": 15, "stamina": 16, "strength": 11, "vision": 18},
+      {"name": "A. Estevao", "position": "RM", "speed": 17, "passing": 13, "finishing": 14, "tackling": 6, "positioning": 12, "stamina": 14, "strength": 9, "vision": 14},
+      {"name": "Joao Pedro", "position": "ST", "speed": 14, "passing": 12, "finishing": 16, "tackling": 6, "positioning": 16, "stamina": 15, "strength": 14, "vision": 13}
+    ]
+  },
+  {
+    "key": "bayern", "name": "Bayern Munich", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "lat", "defensive_line": "inalta"},
+    "colors": ["#DC052D", "#0066B2"],
+    "players": [
+      {"name": "M. Neuer", "position": "GK", "speed": 10, "passing": 16, "reflexes": 17, "placement": 16, "positioning": 18, "stamina": 13, "strength": 15, "vision": 15},
+      {"name": "A. Davies", "position": "LB", "speed": 19, "passing": 14, "finishing": 9, "tackling": 14, "positioning": 14, "stamina": 17, "strength": 13, "vision": 13},
+      {"name": "Kim Min-jae", "position": "CB", "speed": 15, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 17, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "D. Upamecano", "position": "CB", "speed": 16, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "S. Boey", "position": "RB", "speed": 17, "passing": 13, "finishing": 8, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "J. Kimmich", "position": "CDM", "speed": 14, "passing": 18, "finishing": 11, "tackling": 15, "positioning": 17, "stamina": 17, "strength": 13, "vision": 18},
+      {"name": "L. Goretzka", "position": "CM", "speed": 15, "passing": 15, "finishing": 13, "tackling": 14, "positioning": 14, "stamina": 17, "strength": 16, "vision": 14},
+      {"name": "J. Musiala", "position": "CM", "speed": 17, "passing": 16, "finishing": 16, "tackling": 9, "positioning": 15, "stamina": 17, "strength": 11, "vision": 17},
+      {"name": "M. Olise", "position": "LW", "speed": 17, "passing": 16, "finishing": 16, "tackling": 8, "positioning": 15, "stamina": 16, "strength": 12, "vision": 16},
+      {"name": "H. Kane", "position": "ST", "speed": 14, "passing": 15, "finishing": 20, "tackling": 6, "positioning": 19, "stamina": 15, "strength": 16, "vision": 16},
+      {"name": "S. Gnabry", "position": "RW", "speed": 17, "passing": 13, "finishing": 15, "tackling": 7, "positioning": 14, "stamina": 15, "strength": 12, "vision": 13}
+    ]
+  },
+  {
+    "key": "dortmund", "name": "Borussia Dortmund", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#FDE100", "#000000"],
+    "players": [
+      {"name": "G. Kobel", "position": "GK", "speed": 11, "passing": 14, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 14, "strength": 13, "vision": 13},
+      {"name": "R. Bensebaini", "position": "LB", "speed": 15, "passing": 13, "finishing": 7, "tackling": 15, "positioning": 14, "stamina": 16, "strength": 14, "vision": 12},
+      {"name": "N. Schlotterbeck", "position": "CB", "speed": 15, "passing": 14, "finishing": 6, "tackling": 17, "positioning": 16, "stamina": 16, "strength": 16, "vision": 13},
+      {"name": "W. Anton", "position": "CB", "speed": 13, "passing": 12, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 16, "vision": 11},
+      {"name": "J. Ryerson", "position": "RB", "speed": 16, "passing": 13, "finishing": 7, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "F. Nmecha", "position": "CDM", "speed": 14, "passing": 15, "finishing": 11, "tackling": 14, "positioning": 14, "stamina": 16, "strength": 14, "vision": 14},
+      {"name": "P. Groß", "position": "CM", "speed": 13, "passing": 16, "finishing": 10, "tackling": 13, "positioning": 14, "stamina": 16, "strength": 12, "vision": 16},
+      {"name": "J. Brandt", "position": "CM", "speed": 14, "passing": 16, "finishing": 13, "tackling": 11, "positioning": 14, "stamina": 15, "strength": 11, "vision": 16},
+      {"name": "K. Adeyemi", "position": "LW", "speed": 19, "passing": 12, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 12, "vision": 12},
+      {"name": "S. Guirassy", "position": "ST", "speed": 15, "passing": 12, "finishing": 18, "tackling": 5, "positioning": 17, "stamina": 14, "strength": 16, "vision": 12},
+      {"name": "D. Malen", "position": "RW", "speed": 16, "passing": 13, "finishing": 15, "tackling": 7, "positioning": 14, "stamina": 15, "strength": 12, "vision": 13}
+    ]
+  },
+  {
+    "key": "psg", "name": "Paris Saint-Germain", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#004170", "#DA291C"],
+    "players": [
+      {"name": "L. Chevalier", "position": "GK", "speed": 11, "passing": 14, "reflexes": 17, "placement": 15, "positioning": 16, "stamina": 14, "strength": 13, "vision": 13},
+      {"name": "N. Mendes", "position": "LB", "speed": 18, "passing": 15, "finishing": 8, "tackling": 16, "positioning": 15, "stamina": 17, "strength": 13, "vision": 14},
+      {"name": "Marquinhos", "position": "CB", "speed": 14, "passing": 16, "finishing": 6, "tackling": 17, "positioning": 18, "stamina": 16, "strength": 16, "vision": 15},
+      {"name": "W. Pacho", "position": "CB", "speed": 15, "passing": 14, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 16, "strength": 16, "vision": 12},
+      {"name": "A. Hakimi", "position": "RB", "speed": 19, "passing": 15, "finishing": 12, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 13, "vision": 14},
+      {"name": "Vitinha", "position": "CDM", "speed": 14, "passing": 18, "finishing": 11, "tackling": 14, "positioning": 16, "stamina": 17, "strength": 11, "vision": 18},
+      {"name": "Joao Neves", "position": "CM", "speed": 15, "passing": 16, "finishing": 12, "tackling": 15, "positioning": 15, "stamina": 17, "strength": 12, "vision": 16},
+      {"name": "F. Ruiz", "position": "CM", "speed": 13, "passing": 17, "finishing": 14, "tackling": 12, "positioning": 14, "stamina": 16, "strength": 11, "vision": 17},
+      {"name": "K. Kvaratskhelia", "position": "LW", "speed": 17, "passing": 15, "finishing": 17, "tackling": 7, "positioning": 15, "stamina": 15, "strength": 12, "vision": 17},
+      {"name": "G. Ramos", "position": "ST", "speed": 15, "passing": 13, "finishing": 17, "tackling": 5, "positioning": 17, "stamina": 14, "strength": 13, "vision": 13},
+      {"name": "O. Dembele", "position": "RW", "speed": 19, "passing": 15, "finishing": 18, "tackling": 7, "positioning": 16, "stamina": 15, "strength": 12, "vision": 16}
+    ]
+  },
+  {
+    "key": "inter", "name": "Inter Milan", "group": "club",
+    "formation": "3-5-2",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#0068A8", "#000000"],
+    "players": [
+      {"name": "Y. Sommer", "position": "GK", "speed": 9, "passing": 14, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 13, "strength": 13, "vision": 13},
+      {"name": "A. Bastoni", "position": "CB", "speed": 14, "passing": 16, "finishing": 6, "tackling": 17, "positioning": 17, "stamina": 16, "strength": 15, "vision": 15},
+      {"name": "F. Acerbi", "position": "CB", "speed": 11, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 18, "stamina": 14, "strength": 16, "vision": 13},
+      {"name": "B. Pavard", "position": "CB", "speed": 14, "passing": 14, "finishing": 6, "tackling": 16, "positioning": 16, "stamina": 15, "strength": 15, "vision": 13},
+      {"name": "F. Dimarco", "position": "LWB", "speed": 16, "passing": 16, "finishing": 11, "tackling": 14, "positioning": 14, "stamina": 17, "strength": 12, "vision": 15},
+      {"name": "N. Barella", "position": "CM", "speed": 16, "passing": 16, "finishing": 12, "tackling": 15, "positioning": 15, "stamina": 18, "strength": 13, "vision": 16},
+      {"name": "H. Calhanoglu", "position": "CM", "speed": 12, "passing": 18, "finishing": 14, "tackling": 13, "positioning": 15, "stamina": 16, "strength": 12, "vision": 18},
+      {"name": "K. Asllani", "position": "CM", "speed": 13, "passing": 15, "finishing": 10, "tackling": 13, "positioning": 13, "stamina": 15, "strength": 12, "vision": 14},
+      {"name": "D. Dumfries", "position": "RWB", "speed": 17, "passing": 13, "finishing": 12, "tackling": 14, "positioning": 13, "stamina": 17, "strength": 15, "vision": 13},
+      {"name": "L. Martinez", "position": "ST", "speed": 16, "passing": 13, "finishing": 18, "tackling": 6, "positioning": 17, "stamina": 15, "strength": 14, "vision": 14},
+      {"name": "M. Thuram", "position": "ST", "speed": 17, "passing": 13, "finishing": 16, "tackling": 7, "positioning": 16, "stamina": 16, "strength": 14, "vision": 13}
+    ]
+  },
+  {
+    "key": "milan", "name": "AC Milan", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#FB090B", "#000000"],
+    "players": [
+      {"name": "M. Maignan", "position": "GK", "speed": 11, "passing": 15, "reflexes": 17, "placement": 16, "positioning": 16, "stamina": 14, "strength": 14, "vision": 13},
+      {"name": "T. Hernandez", "position": "LB", "speed": 17, "passing": 13, "finishing": 10, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 14, "vision": 12},
+      {"name": "F. Tomori", "position": "CB", "speed": 15, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 16, "stamina": 15, "strength": 15, "vision": 12},
+      {"name": "S. Pavlovic", "position": "CB", "speed": 14, "passing": 12, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 16, "vision": 11},
+      {"name": "Emerson Royal", "position": "RB", "speed": 15, "passing": 13, "finishing": 7, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 14, "vision": 12},
+      {"name": "Y. Fofana", "position": "CDM", "speed": 13, "passing": 14, "finishing": 8, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 15, "vision": 13},
+      {"name": "L. Modric", "position": "CM", "speed": 12, "passing": 19, "finishing": 12, "tackling": 12, "positioning": 16, "stamina": 15, "strength": 9, "vision": 19},
+      {"name": "R. Loftus-Cheek", "position": "CM", "speed": 14, "passing": 15, "finishing": 13, "tackling": 13, "positioning": 14, "stamina": 16, "strength": 15, "vision": 14},
+      {"name": "R. Leao", "position": "LW", "speed": 19, "passing": 13, "finishing": 15, "tackling": 6, "positioning": 14, "stamina": 15, "strength": 13, "vision": 14},
+      {"name": "S. Gimenez", "position": "ST", "speed": 14, "passing": 11, "finishing": 16, "tackling": 5, "positioning": 16, "stamina": 14, "strength": 14, "vision": 12},
+      {"name": "C. Pulisic", "position": "RW", "speed": 16, "passing": 15, "finishing": 16, "tackling": 8, "positioning": 14, "stamina": 16, "strength": 11, "vision": 15}
+    ]
+  },
+  {
+    "key": "juventus", "name": "Juventus", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#000000", "#FFFFFF"],
+    "players": [
+      {"name": "M. Di Gregorio", "position": "GK", "speed": 10, "passing": 13, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 13, "vision": 12},
+      {"name": "A. Cambiaso", "position": "LB", "speed": 16, "passing": 15, "finishing": 8, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 13, "vision": 14},
+      {"name": "Bremer", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "P. Kalulu", "position": "CB", "speed": 15, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 15, "vision": 12},
+      {"name": "J. Kelly", "position": "RB", "speed": 14, "passing": 13, "finishing": 6, "tackling": 15, "positioning": 14, "stamina": 15, "strength": 13, "vision": 12},
+      {"name": "M. Locatelli", "position": "CDM", "speed": 13, "passing": 15, "finishing": 9, "tackling": 15, "positioning": 15, "stamina": 16, "strength": 14, "vision": 15},
+      {"name": "K. Thuram", "position": "CM", "speed": 15, "passing": 14, "finishing": 10, "tackling": 16, "positioning": 14, "stamina": 17, "strength": 14, "vision": 14},
+      {"name": "T. Koopmeiners", "position": "CM", "speed": 13, "passing": 16, "finishing": 13, "tackling": 12, "positioning": 14, "stamina": 15, "strength": 13, "vision": 16},
+      {"name": "K. Yildiz", "position": "LW", "speed": 15, "passing": 15, "finishing": 15, "tackling": 7, "positioning": 14, "stamina": 15, "strength": 10, "vision": 16},
+      {"name": "J. David", "position": "ST", "speed": 16, "passing": 12, "finishing": 17, "tackling": 5, "positioning": 16, "stamina": 14, "strength": 14, "vision": 12},
+      {"name": "F. Conceicao", "position": "RW", "speed": 17, "passing": 12, "finishing": 13, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 11, "vision": 12}
+    ]
+  },
+  {
+    "key": "napoli", "name": "Napoli", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#12A0D7", "#FFFFFF"],
+    "players": [
+      {"name": "A. Meret", "position": "GK", "speed": 10, "passing": 13, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 12, "vision": 12},
+      {"name": "M. Olivera", "position": "LB", "speed": 15, "passing": 13, "finishing": 7, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "A. Buongiorno", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "A. Rrahmani", "position": "CB", "speed": 13, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 16, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "G. Di Lorenzo", "position": "RB", "speed": 15, "passing": 14, "finishing": 7, "tackling": 15, "positioning": 14, "stamina": 16, "strength": 13, "vision": 13},
+      {"name": "S. Lobotka", "position": "CDM", "speed": 13, "passing": 17, "finishing": 9, "tackling": 14, "positioning": 15, "stamina": 16, "strength": 11, "vision": 17},
+      {"name": "F. Anguissa", "position": "CM", "speed": 14, "passing": 14, "finishing": 10, "tackling": 16, "positioning": 14, "stamina": 17, "strength": 16, "vision": 13},
+      {"name": "S. McTominay", "position": "CM", "speed": 14, "passing": 13, "finishing": 15, "tackling": 14, "positioning": 14, "stamina": 17, "strength": 15, "vision": 13},
+      {"name": "D. Neres", "position": "LW", "speed": 17, "passing": 13, "finishing": 14, "tackling": 6, "positioning": 13, "stamina": 15, "strength": 11, "vision": 13},
+      {"name": "R. Lukaku", "position": "ST", "speed": 13, "passing": 12, "finishing": 17, "tackling": 6, "positioning": 17, "stamina": 14, "strength": 19, "vision": 13},
+      {"name": "M. Politano", "position": "RW", "speed": 15, "passing": 14, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 11, "vision": 14}
+    ]
+  },
+  {
+    "key": "atletico", "name": "Atletico Madrid", "group": "club",
+    "formation": "4-4-2",
+    "tactics": {"mentality": "defensiva", "pressing": "mediu", "tempo": "lent", "width": "normal", "defensive_line": "joasa"},
+    "colors": ["#CB3524", "#1B4785"],
+    "players": [
+      {"name": "J. Oblak", "position": "GK", "speed": 9, "passing": 14, "reflexes": 19, "placement": 17, "positioning": 18, "stamina": 13, "strength": 15, "vision": 13},
+      {"name": "Reinildo", "position": "LB", "speed": 15, "passing": 12, "finishing": 6, "tackling": 16, "positioning": 14, "stamina": 16, "strength": 14, "vision": 11},
+      {"name": "C. Le Normand", "position": "CB", "speed": 13, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 17, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "J. Hancko", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "M. Molina", "position": "RB", "speed": 16, "passing": 13, "finishing": 9, "tackling": 15, "positioning": 13, "stamina": 17, "strength": 13, "vision": 12},
+      {"name": "G. Baena", "position": "LM", "speed": 15, "passing": 15, "finishing": 12, "tackling": 11, "positioning": 13, "stamina": 16, "strength": 11, "vision": 15},
+      {"name": "Koke", "position": "CM", "speed": 12, "passing": 16, "finishing": 10, "tackling": 14, "positioning": 15, "stamina": 16, "strength": 12, "vision": 16},
+      {"name": "P. Barrios", "position": "CM", "speed": 14, "passing": 14, "finishing": 10, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 13, "vision": 13},
+      {"name": "A. Griezmann", "position": "RM", "speed": 14, "passing": 16, "finishing": 16, "tackling": 9, "positioning": 15, "stamina": 16, "strength": 12, "vision": 17},
+      {"name": "J. Alvarez", "position": "ST", "speed": 16, "passing": 14, "finishing": 17, "tackling": 7, "positioning": 16, "stamina": 16, "strength": 13, "vision": 15},
+      {"name": "A. Sorloth", "position": "ST", "speed": 14, "passing": 11, "finishing": 16, "tackling": 5, "positioning": 16, "stamina": 14, "strength": 17, "vision": 11}
+    ]
+  },
+  {
+    "key": "tottenham", "name": "Tottenham Hotspur", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "lat", "defensive_line": "inalta"},
+    "colors": ["#FFFFFF", "#132257"],
+    "players": [
+      {"name": "G. Vicario", "position": "GK", "speed": 10, "passing": 14, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 13, "vision": 13},
+      {"name": "D. Udogie", "position": "LB", "speed": 16, "passing": 13, "finishing": 8, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "M. van de Ven", "position": "CB", "speed": 18, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 14, "vision": 12},
+      {"name": "C. Romero", "position": "CB", "speed": 14, "passing": 13, "finishing": 6, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "P. Porro", "position": "RB", "speed": 16, "passing": 14, "finishing": 9, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 12, "vision": 13},
+      {"name": "R. Bentancur", "position": "CDM", "speed": 13, "passing": 15, "finishing": 9, "tackling": 15, "positioning": 14, "stamina": 16, "strength": 13, "vision": 14},
+      {"name": "Y. Bissouma", "position": "CM", "speed": 14, "passing": 14, "finishing": 9, "tackling": 16, "positioning": 14, "stamina": 16, "strength": 14, "vision": 13},
+      {"name": "L. Bergvall", "position": "CM", "speed": 15, "passing": 15, "finishing": 11, "tackling": 13, "positioning": 13, "stamina": 16, "strength": 12, "vision": 15},
+      {"name": "B. Kulusevski", "position": "LW", "speed": 15, "passing": 15, "finishing": 15, "tackling": 9, "positioning": 14, "stamina": 17, "strength": 14, "vision": 15},
+      {"name": "D. Solanke", "position": "ST", "speed": 13, "passing": 12, "finishing": 16, "tackling": 6, "positioning": 16, "stamina": 15, "strength": 15, "vision": 12},
+      {"name": "M. Johnson", "position": "RW", "speed": 17, "passing": 13, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 16, "strength": 11, "vision": 13}
+    ]
+  },
+  {
+    "key": "leverkusen", "name": "Bayer Leverkusen", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#E32221", "#000000"],
+    "players": [
+      {"name": "L. Hradecky", "position": "GK", "speed": 9, "passing": 13, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 14, "vision": 12},
+      {"name": "A. Grimaldo", "position": "LB", "speed": 15, "passing": 16, "finishing": 11, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 12, "vision": 15},
+      {"name": "E. Tapsoba", "position": "CB", "speed": 15, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 16, "strength": 16, "vision": 12},
+      {"name": "J. Tah", "position": "CB", "speed": 13, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "J. Kossounou", "position": "RB", "speed": 15, "passing": 12, "finishing": 6, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 14, "vision": 11},
+      {"name": "G. Xhaka", "position": "CDM", "speed": 11, "passing": 16, "finishing": 9, "tackling": 15, "positioning": 16, "stamina": 16, "strength": 14, "vision": 16},
+      {"name": "R. Andrich", "position": "CM", "speed": 13, "passing": 13, "finishing": 9, "tackling": 16, "positioning": 14, "stamina": 17, "strength": 15, "vision": 12},
+      {"name": "A. Garcia", "position": "CM", "speed": 13, "passing": 15, "finishing": 11, "tackling": 13, "positioning": 13, "stamina": 16, "strength": 12, "vision": 15},
+      {"name": "M. Tillman", "position": "LW", "speed": 15, "passing": 14, "finishing": 13, "tackling": 8, "positioning": 13, "stamina": 16, "strength": 12, "vision": 14},
+      {"name": "P. Schick", "position": "ST", "speed": 14, "passing": 12, "finishing": 17, "tackling": 5, "positioning": 16, "stamina": 14, "strength": 15, "vision": 12},
+      {"name": "N. Amiri", "position": "RW", "speed": 15, "passing": 13, "finishing": 13, "tackling": 7, "positioning": 13, "stamina": 15, "strength": 11, "vision": 13}
+    ]
+  },
+  {
+    "key": "newcastle", "name": "Newcastle United", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "echilibrata", "pressing": "inalt", "tempo": "normal", "width": "lat", "defensive_line": "inalta"},
+    "colors": ["#241F20", "#FFFFFF"],
+    "players": [
+      {"name": "N. Pope", "position": "GK", "speed": 10, "passing": 13, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 13, "strength": 14, "vision": 12},
+      {"name": "D. Burn", "position": "LB", "speed": 12, "passing": 13, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "S. Botman", "position": "CB", "speed": 14, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 17, "vision": 12},
+      {"name": "F. Schar", "position": "CB", "speed": 13, "passing": 14, "finishing": 6, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 16, "vision": 13},
+      {"name": "T. Livramento", "position": "RB", "speed": 16, "passing": 13, "finishing": 7, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "B. Guimaraes", "position": "CDM", "speed": 14, "passing": 16, "finishing": 12, "tackling": 15, "positioning": 15, "stamina": 17, "strength": 13, "vision": 16},
+      {"name": "S. Tonali", "position": "CM", "speed": 13, "passing": 16, "finishing": 11, "tackling": 16, "positioning": 15, "stamina": 17, "strength": 14, "vision": 15},
+      {"name": "J. Willock", "position": "CM", "speed": 15, "passing": 13, "finishing": 12, "tackling": 12, "positioning": 13, "stamina": 16, "strength": 12, "vision": 13},
+      {"name": "H. Barnes", "position": "LW", "speed": 16, "passing": 13, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 16, "strength": 12, "vision": 13},
+      {"name": "Y. Wissa", "position": "ST", "speed": 15, "passing": 11, "finishing": 15, "tackling": 6, "positioning": 15, "stamina": 15, "strength": 14, "vision": 11},
+      {"name": "A. Gordon", "position": "RW", "speed": 18, "passing": 13, "finishing": 14, "tackling": 7, "positioning": 13, "stamina": 16, "strength": 11, "vision": 13}
+    ]
+  },
+  {
+    "key": "leipzig", "name": "RB Leipzig", "group": "club",
+    "formation": "4-3-3",
+    "tactics": {"mentality": "ofensiva", "pressing": "inalt", "tempo": "rapid", "width": "normal", "defensive_line": "inalta"},
+    "colors": ["#DD0741", "#FFFFFF"],
+    "players": [
+      {"name": "P. Gulacsi", "position": "GK", "speed": 10, "passing": 14, "reflexes": 15, "placement": 14, "positioning": 15, "stamina": 13, "strength": 13, "vision": 12},
+      {"name": "D. Raum", "position": "LB", "speed": 16, "passing": 14, "finishing": 8, "tackling": 15, "positioning": 13, "stamina": 17, "strength": 13, "vision": 13},
+      {"name": "W. Orban", "position": "CB", "speed": 13, "passing": 13, "finishing": 5, "tackling": 17, "positioning": 16, "stamina": 15, "strength": 16, "vision": 12},
+      {"name": "E. Diomande", "position": "CB", "speed": 14, "passing": 12, "finishing": 5, "tackling": 16, "positioning": 15, "stamina": 15, "strength": 15, "vision": 11},
+      {"name": "C. Klostermann", "position": "RB", "speed": 15, "passing": 13, "finishing": 6, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "X. Schlager", "position": "CDM", "speed": 14, "passing": 14, "finishing": 9, "tackling": 15, "positioning": 14, "stamina": 17, "strength": 13, "vision": 14},
+      {"name": "K. Schade", "position": "CM", "speed": 17, "passing": 14, "finishing": 14, "tackling": 10, "positioning": 13, "stamina": 16, "strength": 11, "vision": 14},
+      {"name": "A. Bitshiabu", "position": "CM", "speed": 14, "passing": 12, "finishing": 9, "tackling": 14, "positioning": 13, "stamina": 15, "strength": 13, "vision": 12},
+      {"name": "A. Simons", "position": "LW", "speed": 16, "passing": 15, "finishing": 15, "tackling": 8, "positioning": 13, "stamina": 16, "strength": 12, "vision": 15},
+      {"name": "L. Openda", "position": "ST", "speed": 17, "passing": 12, "finishing": 16, "tackling": 5, "positioning": 15, "stamina": 15, "strength": 13, "vision": 12},
+      {"name": "B. Nusa", "position": "RW", "speed": 17, "passing": 13, "finishing": 13, "tackling": 7, "positioning": 12, "stamina": 15, "strength": 11, "vision": 12}
+    ]
+  },
+  {
+    "key": "benfica", "name": "Benfica", "group": "club",
+    "formation": "4-2-3-1",
+    "tactics": {"mentality": "echilibrata", "pressing": "mediu", "tempo": "normal", "width": "normal", "defensive_line": "medie"},
+    "colors": ["#E30613", "#FFFFFF"],
+    "players": [
+      {"name": "A. Trubin", "position": "GK", "speed": 10, "passing": 14, "reflexes": 16, "placement": 15, "positioning": 16, "stamina": 13, "strength": 13, "vision": 13},
+      {"name": "A. Kayembe", "position": "LB", "speed": 15, "passing": 12, "finishing": 6, "tackling": 15, "positioning": 13, "stamina": 16, "strength": 13, "vision": 11},
+      {"name": "N. Otamendi", "position": "CB", "speed": 11, "passing": 13, "finishing": 6, "tackling": 17, "positioning": 17, "stamina": 14, "strength": 17, "vision": 13},
+      {"name": "A. Silva", "position": "CB", "speed": 14, "passing": 14, "finishing": 5, "tackling": 16, "positioning": 16, "stamina": 15, "strength": 15, "vision": 13},
+      {"name": "A. Bah", "position": "RB", "speed": 16, "passing": 13, "finishing": 7, "tackling": 14, "positioning": 13, "stamina": 16, "strength": 13, "vision": 12},
+      {"name": "Florentino", "position": "CDM", "speed": 13, "passing": 14, "finishing": 9, "tackling": 16, "positioning": 14, "stamina": 16, "strength": 14, "vision": 13},
+      {"name": "F. Aursnes", "position": "CDM", "speed": 14, "passing": 13, "finishing": 9, "tackling": 15, "positioning": 13, "stamina": 17, "strength": 13, "vision": 13},
+      {"name": "O. Kokcu", "position": "LM", "speed": 14, "passing": 15, "finishing": 13, "tackling": 11, "positioning": 13, "stamina": 15, "strength": 12, "vision": 15},
+      {"name": "K. Akturkoglu", "position": "CAM", "speed": 15, "passing": 15, "finishing": 14, "tackling": 9, "positioning": 13, "stamina": 15, "strength": 11, "vision": 15},
+      {"name": "A. Dahl", "position": "RM", "speed": 17, "passing": 13, "finishing": 12, "tackling": 7, "positioning": 12, "stamina": 15, "strength": 10, "vision": 13},
+      {"name": "V. Pavlidis", "position": "ST", "speed": 14, "passing": 11, "finishing": 16, "tackling": 5, "positioning": 16, "stamina": 14, "strength": 15, "vision": 12}
+    ]
+  }
+]

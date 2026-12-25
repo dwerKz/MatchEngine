@@ -23,5 +23,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Log-uri locale (ex. webserver.py rulat manual)
+# Log-uri locale (ex. web.server rulat manual)
 *.log
+
+# demo generat de web.build_demo
+_site/

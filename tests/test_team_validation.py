@@ -2,9 +2,9 @@
 
 import pytest
 
-from football_sim.fixtures.league_teams import NEW_LEAGUE_TEAMS
-from football_sim.fixtures.real_teams import REAL_FIXTURE_TEAMS
-from football_sim.fixtures.sample_teams import ALL_FIXTURE_TEAMS
+from football_sim.teams import NEW_LEAGUE_TEAMS
+from football_sim.teams import REAL_FIXTURE_TEAMS
+from football_sim.teams import ALL_FIXTURE_TEAMS
 from football_sim.models import (
     FORMATION_SLOTS,
     FormationType,

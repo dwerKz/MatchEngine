@@ -4,8 +4,9 @@ import dataclasses
 
 import pytest
 
+from football_sim.engine.config import RATING_CEILING
 from football_sim.engine import compute_team_ratings
-from football_sim.fixtures.sample_teams import STRONG_TEAM, WEAK_TEAM, MEDIUM_TEAM
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM, MEDIUM_TEAM
 from football_sim.models import (
     FORMATION_SLOTS,
     FormationType,
@@ -66,7 +67,7 @@ def test_high_pressing_raises_possession_tendency():
 
 
 def test_formation_modifiers_favor_midfield_for_433_over_442():
-    from football_sim.engine.team_ratings import FORMATION_MODIFIERS
+    from football_sim.engine.ratings import FORMATION_MODIFIERS
 
     assert FORMATION_MODIFIERS[FormationType.F_433]["midfield"] > FORMATION_MODIFIERS[FormationType.F_442]["midfield"]
 
@@ -95,7 +96,7 @@ def test_ratings_stay_within_bounds_at_maximum_attributes():
     )
     ratings = compute_team_ratings(team)
     for value in (ratings.attack, ratings.midfield, ratings.defense, ratings.possession):
-        assert 0 <= value <= 100
+        assert 0 <= value <= RATING_CEILING
 
 
 def test_ratings_stay_within_bounds_at_minimum_attributes():
@@ -105,4 +106,4 @@ def test_ratings_stay_within_bounds_at_minimum_attributes():
     )
     ratings = compute_team_ratings(team)
     for value in (ratings.attack, ratings.midfield, ratings.defense, ratings.possession):
-        assert 0 <= value <= 100
+        assert 0 <= value <= RATING_CEILING

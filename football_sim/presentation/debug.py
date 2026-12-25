@@ -1,7 +1,7 @@
 
 
-from football_sim.engine.match_loop import MatchEvent
-from football_sim.engine.probability_engine import EventType
+from football_sim.engine.match import MatchEvent
+from football_sim.engine.events import EventType
 
 
 def format_event_debug(event: MatchEvent) -> str:
@@ -50,6 +50,6 @@ def format_event_debug(event: MatchEvent) -> str:
 def find_first_goal(events: list[MatchEvent]) -> MatchEvent | None:
 
     return next(
-        (e for e in events if e.outcome.event_type == EventType.SHOT and e.outcome.shot and e.outcome.shot.goal),
+        (e for e in events if e.outcome.shot and e.outcome.shot.goal),
         None,
     )

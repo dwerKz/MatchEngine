@@ -5,20 +5,41 @@ import random
 from dataclasses import dataclass
 from enum import Enum
 
-from football_sim.engine.team_ratings import (
+from football_sim.engine.config import (
+    PENALTY_CONVERSION_RANGE,
+    PENALTY_MISS_ON_TARGET,
+    MAN_DOWN_FACTOR,
+    MAN_UP_FACTOR,
+    CORNER_SHOOTER_WEIGHTS,
+    HEADER_SKILL_OFFSET,
+    LONG_SHOT_SHOOTER_WEIGHTS,
+    OPEN_PLAY_SHOOTER_WEIGHTS,
+    RATING_CEILING,
+    ATTACK_SHOT_RANGE,
+    CORNER_SHARE_OF_REMAINDER,
+    DEFENSE_PROGRESS_RANGE,
+    FOUL_SHARE_OF_REMAINDER,
+    HOME_ADVANTAGE_BONUS,
+    MATCH_NOISE_STD_DEV,
+    MIDFIELD_LONG_SHOT_PROBABILITY,
+    MIDFIELD_PROGRESS_RANGE,
+    ON_TARGET_RANGE,
+    SAVE_RANGE,
+    SIGMOID_STEEPNESS,
+    WIDTH_CORNER_FACTOR,
+)
+from football_sim.models.pitch import EventType, Zone
+from football_sim.engine.ratings import (
     ATTACK_POSITIONS,
     DEFENSE_POSITIONS,
     MIDFIELD_POSITIONS,
     TeamRatings,
 )
-from football_sim.models import Player, Position, Team
+from football_sim.models import Player, Position, Team, Width
 
 
 def _clamp(value: float) -> float:
-    return max(0.0, min(100.0, value))
-
-
-SIGMOID_STEEPNESS = 0.05
+    return max(0.0, min(RATING_CEILING, value))
 
 
 def sigmoid(diff: float, steepness: float = SIGMOID_STEEPNESS) -> float:
@@ -28,10 +49,6 @@ def sigmoid(diff: float, steepness: float = SIGMOID_STEEPNESS) -> float:
 def _scaled_sigmoid(diff: float, low: float, high: float, steepness: float = SIGMOID_STEEPNESS) -> float:
 
     return low + (high - low) * sigmoid(diff, steepness)
-
-
-HOME_ADVANTAGE_BONUS = 8.0
-MATCH_NOISE_STD_DEV = 4.0
 
 
 def generate_match_noise(rng: random.Random) -> float:
@@ -50,22 +67,6 @@ def compute_effective_ratings(base: TeamRatings, is_home: bool, match_noise: flo
     )
 
 
-class Zone(str, Enum):
-
-
-    DEFENSE = "aparare"
-    MIDFIELD = "mijloc"
-    ATTACK = "atac"
-
-
-class EventType(str, Enum):
-    POSSESSION_CHANGE = "schimbare_posesie"
-    ADVANCE = "avans"
-    SHOT = "sut"
-    FOUL = "faul"
-    CORNER = "corner"
-
-
 @dataclass(frozen=True)
 class MatchState:
     zone: Zone
@@ -77,6 +78,11 @@ class MatchState:
 
     possession_removed: frozenset = frozenset()
     other_removed: frozenset = frozenset()
+    possession_width: Width = Width.NORMAL
+    from_corner: bool = False
+    possession_missing: int = 0
+    other_missing: int = 0
+    openness: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -131,10 +137,30 @@ def _eligible_players(team: Team, positions: set, removed: frozenset) -> list[Pl
     return [p for p in team.players if p.position != Position.GK and p.name not in removed]
 
 
-SHOOTER_POOL_BY_ZONE = {
-    Zone.MIDFIELD: MIDFIELD_POSITIONS,
-    Zone.ATTACK: ATTACK_POSITIONS,
-}
+def _line(position: Position) -> str:
+    if position in DEFENSE_POSITIONS:
+        return "defence"
+    return "midfield" if position in MIDFIELD_POSITIONS else "attack"
+
+
+def _header_skill(player: Player) -> float:
+    return (player.attributes.strength + player.attributes.positioning) / 2 - HEADER_SKILL_OFFSET
+
+
+def _select_shooter(state: "MatchState", rng: random.Random) -> tuple[Player, float]:
+    """Pick who shoots and the skill that shot is taken with."""
+    pool = [
+        p for p in state.possession_team.players
+        if p.position != Position.GK and p.name not in state.possession_removed
+    ]
+    if state.from_corner:
+        line_weights, skill = CORNER_SHOOTER_WEIGHTS, _header_skill
+    else:
+        line_weights = OPEN_PLAY_SHOOTER_WEIGHTS if state.zone == Zone.ATTACK else LONG_SHOT_SHOOTER_WEIGHTS
+        skill = lambda p: p.attributes.finishing
+    weights = [line_weights[_line(p.position)] * max(1.0, skill(p)) for p in pool]
+    shooter = rng.choices(pool, weights=weights, k=1)[0]
+    return shooter, max(1.0, skill(shooter))
 
 
 DEFENDING_POOL_BY_ZONE = {
@@ -144,23 +170,15 @@ DEFENDING_POOL_BY_ZONE = {
 }
 
 
-DEFENSE_PROGRESS_RANGE = (0.45, 0.85)
-MIDFIELD_PROGRESS_RANGE = (0.35, 0.75)
-MIDFIELD_LONG_SHOT_PROBABILITY = 0.04
-ATTACK_SHOT_RANGE = (0.30, 0.70)
-
-
-FOUL_SHARE_OF_REMAINDER = {Zone.DEFENSE: 0.15, Zone.MIDFIELD: 0.25, Zone.ATTACK: 0.20}
-CORNER_SHARE_OF_REMAINDER = 0.20
-
-
 def _event_probabilities(state: MatchState) -> dict[EventType, float]:
     poss, other = state.possession_ratings, state.other_ratings
+    # Applies to every step towards goal: fewer for the short side, more for its opponent.
+    numbers = MAN_DOWN_FACTOR ** state.possession_missing * MAN_UP_FACTOR ** state.other_missing
 
     if state.zone == Zone.DEFENSE:
 
 
-        p_advance = _scaled_sigmoid(poss.possession - other.attack, *DEFENSE_PROGRESS_RANGE)
+        p_advance = min(0.95, numbers * _scaled_sigmoid(poss.possession - other.attack, *DEFENSE_PROGRESS_RANGE))
         remainder = 1.0 - p_advance
         p_foul = remainder * FOUL_SHARE_OF_REMAINDER[Zone.DEFENSE]
         p_change = remainder - p_foul
@@ -168,8 +186,10 @@ def _event_probabilities(state: MatchState) -> dict[EventType, float]:
 
     if state.zone == Zone.MIDFIELD:
 
-        p_shot = MIDFIELD_LONG_SHOT_PROBABILITY
-        p_advance = (1.0 - p_shot) * _scaled_sigmoid(poss.midfield - other.midfield, *MIDFIELD_PROGRESS_RANGE)
+        p_shot = MIDFIELD_LONG_SHOT_PROBABILITY * numbers * state.openness
+        p_advance = (1.0 - p_shot) * min(
+            0.95, numbers * _scaled_sigmoid(poss.midfield - other.midfield, *MIDFIELD_PROGRESS_RANGE)
+        )
         remainder = 1.0 - p_shot - p_advance
         p_foul = remainder * FOUL_SHARE_OF_REMAINDER[Zone.MIDFIELD]
         p_change = remainder - p_foul
@@ -181,10 +201,10 @@ def _event_probabilities(state: MatchState) -> dict[EventType, float]:
         }
 
 
-    p_shot = _scaled_sigmoid(poss.attack - other.defense, *ATTACK_SHOT_RANGE)
+    p_shot = min(0.9, numbers * state.openness * _scaled_sigmoid(poss.attack - other.defense, *ATTACK_SHOT_RANGE))
     remainder = 1.0 - p_shot
     p_foul = remainder * FOUL_SHARE_OF_REMAINDER[Zone.ATTACK]
-    p_corner = remainder * CORNER_SHARE_OF_REMAINDER
+    p_corner = remainder * CORNER_SHARE_OF_REMAINDER * WIDTH_CORNER_FACTOR[state.possession_width]
     p_change = remainder - p_foul - p_corner
     return {
         EventType.SHOT: p_shot,
@@ -194,15 +214,14 @@ def _event_probabilities(state: MatchState) -> dict[EventType, float]:
     }
 
 
-ON_TARGET_RANGE = (0.15, 0.55)
-SAVE_RANGE = (0.35, 0.95)
-
-
 def _goalkeeper(team: Team) -> Player:
     return next(p for p in team.players if p.position == Position.GK)
 
 
-def _resolve_shot(state: MatchState, shooter: Player, rng: random.Random) -> ShotResult:
+def _resolve_shot(
+    state: MatchState, shooter: Player, rng: random.Random, skill: float | None = None
+) -> ShotResult:
+    skill = shooter.attributes.finishing if skill is None else skill
     defenders = [
         p for p in state.other_team.players
         if p.position in DEFENSE_POSITIONS and p.name not in state.other_removed
@@ -210,7 +229,7 @@ def _resolve_shot(state: MatchState, shooter: Player, rng: random.Random) -> Sho
     defender = _select_weighted(defenders, "positioning", rng) if defenders else None
     defender_positioning = defender.attributes.positioning if defender else 10
 
-    p_on_target = _scaled_sigmoid(shooter.attributes.finishing - defender_positioning, *ON_TARGET_RANGE)
+    p_on_target = _scaled_sigmoid(skill - defender_positioning, *ON_TARGET_RANGE)
     goalkeeper = _goalkeeper(state.other_team)
 
     if rng.random() >= p_on_target:
@@ -219,7 +238,7 @@ def _resolve_shot(state: MatchState, shooter: Player, rng: random.Random) -> Sho
             on_target_probability=p_on_target, save_probability=None,
         )
 
-    p_save = _scaled_sigmoid(goalkeeper.attributes.reflexes - shooter.attributes.finishing, *SAVE_RANGE)
+    p_save = _scaled_sigmoid(goalkeeper.attributes.reflexes - skill, *SAVE_RANGE)
     saved = rng.random() < p_save
     return ShotResult(
         on_target=True, goal=not saved, shooter=shooter, goalkeeper=goalkeeper, defender=defender,
@@ -252,7 +271,7 @@ def _next_state(state: MatchState, event_type: EventType, shot: ShotResult | Non
     if event_type == EventType.POSSESSION_CHANGE:
         return _flip_zone(state.zone), state.other_team
 
-    if event_type == EventType.SHOT:
+    if event_type in (EventType.SHOT, EventType.PENALTY):
         assert shot is not None
         if shot.goal:
 
@@ -276,9 +295,8 @@ def decide_next_event(state: MatchState, rng: random.Random | None = None) -> Ev
     acting_team = state.possession_team
 
     if event_type == EventType.SHOT:
-        pool = _eligible_players(state.possession_team, SHOOTER_POOL_BY_ZONE[state.zone], state.possession_removed)
-        shooter = _select_weighted(pool, "finishing", rng)
-        shot = _resolve_shot(state, shooter, rng)
+        shooter, skill = _select_shooter(state, rng)
+        shot = _resolve_shot(state, shooter, rng, skill)
         player = shooter
 
     elif event_type in (EventType.FOUL, EventType.POSSESSION_CHANGE):
@@ -310,4 +328,39 @@ def decide_next_event(state: MatchState, rng: random.Random | None = None) -> Ev
         next_zone=next_zone,
         next_possession_team=next_possession_team,
         debug=debug,
+    )
+
+
+def penalty_outcome(state: MatchState, rng: random.Random) -> EventOutcome:
+    """The best finisher on the pitch against the keeper."""
+    takers = [
+        p for p in state.possession_team.players
+        if p.position != Position.GK and p.name not in state.possession_removed
+    ]
+    taker = max(takers, key=lambda p: p.attributes.finishing)
+    goalkeeper = _goalkeeper(state.other_team)
+    p_goal = _scaled_sigmoid(
+        taker.attributes.finishing - goalkeeper.attributes.reflexes, *PENALTY_CONVERSION_RANGE
+    )
+    goal = rng.random() < p_goal
+    shot = ShotResult(
+        on_target=goal or rng.random() < PENALTY_MISS_ON_TARGET,
+        goal=goal, shooter=taker, goalkeeper=goalkeeper, defender=None,
+        on_target_probability=1.0, save_probability=1.0 - p_goal,
+    )
+    next_zone, next_possession_team = _next_state(state, EventType.PENALTY, shot)
+    debug = EventDebugInfo(
+        zone=state.zone,
+        possession_team_name=state.possession_team.name,
+        other_team_name=state.other_team.name,
+        possession_ratings=state.possession_ratings,
+        other_ratings=state.other_ratings,
+        event_probabilities={EventType.PENALTY: 1.0},
+        chosen_event_type=EventType.PENALTY,
+        shooter_finishing=taker.attributes.finishing,
+        goalkeeper_reflexes=goalkeeper.attributes.reflexes,
+    )
+    return EventOutcome(
+        event_type=EventType.PENALTY, acting_team=state.possession_team, player=taker, shot=shot,
+        next_zone=next_zone, next_possession_team=next_possession_team, debug=debug,
     )

@@ -3,7 +3,7 @@
 import pytest
 
 from football_sim.engine import compute_team_ratings, simulate_match
-from football_sim.fixtures import LEAGUE_20, ATLETICO_MADRID, PSG, BAYERN_MUNICH, MANCHESTER_UNITED
+from football_sim.teams import LEAGUE_20, ATLETICO_MADRID, PSG, BAYERN_MUNICH, MANCHESTER_UNITED
 
 
 def test_league_has_exactly_20_teams():
@@ -35,7 +35,7 @@ def test_atletico_madrid_has_highest_defense_lowest_attack_ratio():
 
 def test_manchester_united_rated_below_the_elite_tier():
 
-    from football_sim.fixtures import FC_BARCELONA, REAL_MADRID, MANCHESTER_CITY
+    from football_sim.teams import FC_BARCELONA, REAL_MADRID, MANCHESTER_CITY
 
     united = compute_team_ratings(MANCHESTER_UNITED)
     for elite in (FC_BARCELONA, REAL_MADRID, MANCHESTER_CITY):

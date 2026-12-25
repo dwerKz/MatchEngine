@@ -6,7 +6,7 @@ import pytest
 
 from football_sim.cli import main
 from football_sim.engine import EventType, MatchState, Zone, compute_effective_ratings, compute_team_ratings, decide_next_event, simulate_match
-from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 from football_sim.presentation import find_first_goal, format_event_debug
 
 

@@ -4,7 +4,7 @@ import random
 from collections import Counter
 from dataclasses import dataclass
 
-from football_sim.engine.match_loop import simulate_match
+from football_sim.engine.match import simulate_match
 from football_sim.models import Team
 
 DEFAULT_TRIALS = 1000
@@ -33,6 +33,9 @@ class MonteCarloResult:
 def run_monte_carlo(
     home_team: Team, away_team: Team, n: int = DEFAULT_TRIALS, seed: int | None = None
 ) -> MonteCarloResult:
+
+    if n < 1:
+        raise ValueError("n trebuie sa fie cel putin 1")
 
     master_rng = random.Random(seed)
 

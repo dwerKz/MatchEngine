@@ -3,7 +3,7 @@
 import pytest
 
 from football_sim.engine import run_monte_carlo
-from football_sim.fixtures import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM, mirror_team
+from football_sim.teams import MEDIUM_TEAM, STRONG_TEAM, WEAK_TEAM, mirror_team
 
 
 def test_percentages_sum_to_100():
@@ -63,15 +63,15 @@ def test_much_weaker_team_rarely_wins_but_not_never():
 def test_much_stronger_team_wins_more_often_at_home_than_when_away():
 
 
-    strong_at_home = run_monte_carlo(STRONG_TEAM, WEAK_TEAM, n=800, seed=2)
-    strong_away = run_monte_carlo(WEAK_TEAM, STRONG_TEAM, n=800, seed=2)
+    strong_at_home = run_monte_carlo(STRONG_TEAM, WEAK_TEAM, n=3000, seed=2)
+    strong_away = run_monte_carlo(WEAK_TEAM, STRONG_TEAM, n=3000, seed=2)
     assert strong_at_home.home_win_pct > strong_away.away_win_pct
 
 
 def test_small_rating_difference_produces_competitive_match():
 
 
-    from football_sim.fixtures import weaken_team
+    from football_sim.teams import weaken_team
 
     slightly_weaker = weaken_team(MEDIUM_TEAM, delta=2)
 
@@ -87,7 +87,7 @@ def test_small_rating_difference_produces_competitive_match():
 
 def test_weaken_team_produces_lower_ratings_but_valid_team():
     from football_sim.engine import compute_team_ratings
-    from football_sim.fixtures import weaken_team
+    from football_sim.teams import weaken_team
 
     weaker = weaken_team(MEDIUM_TEAM, delta=2)
     base_ratings = compute_team_ratings(MEDIUM_TEAM)

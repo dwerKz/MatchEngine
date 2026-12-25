@@ -3,7 +3,7 @@
 import sys
 
 from football_sim.engine import EventType, simulate_match
-from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 
 
 def _describe(event) -> str:

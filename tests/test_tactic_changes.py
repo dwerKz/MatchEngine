@@ -3,8 +3,8 @@
 import pytest
 
 from football_sim.engine import EventType, TacticChange, simulate_match
-from football_sim.engine.match_loop import _active_tactics
-from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+from football_sim.engine.match import _active_tactics
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 from football_sim.models import DefensiveLine, Mentality, Pressing, TacticalInstructions, Tempo, Width
 
 
@@ -43,31 +43,19 @@ def test_invalid_side_raises():
 
 
 def test_tactic_change_shifts_attack_rating_after_its_minute():
-
-
     change = TacticChange(minute=60.0, side="away", tactics=OFFENSIVE)
-    result = simulate_match(STRONG_TEAM, WEAK_TEAM, seed=3, tactic_changes=[change])
 
-    def _weak_attack(event):
-        debug = event.outcome.debug
-        if debug.possession_team_name == WEAK_TEAM.name:
-            return debug.possession_ratings.attack
-        if debug.other_team_name == WEAK_TEAM.name:
-            return debug.other_ratings.attack
-        return None
+    def _late_weak_attack(tactic_changes):
+        values = []
+        for event in simulate_match(STRONG_TEAM, WEAK_TEAM, seed=3, tactic_changes=tactic_changes).events:
+            if event.half == 2 and event.minute_in_half > 20:
+                debug = event.outcome.debug
+                attacking = debug.possession_team_name == WEAK_TEAM.name
+                values.append((debug.possession_ratings if attacking else debug.other_ratings).attack)
+        return sum(values) / len(values)
 
-    before = [
-        v for e in result.events
-        if e.half == 1 and e.minute_in_half < 30 and (v := _weak_attack(e)) is not None
-    ]
-    after = [
-        v for e in result.events
-        if e.half == 2 and e.minute_in_half > 20 and (v := _weak_attack(e)) is not None
-    ]
-    assert before and after
-
-
-    assert sum(after) / len(after) > sum(before) / len(before)
+    # Compared with the same match without the change, so tiredness affects both alike.
+    assert _late_weak_attack([change]) > _late_weak_attack([])
 
 
 def test_match_with_tactic_changes_still_reproducible_with_seed():

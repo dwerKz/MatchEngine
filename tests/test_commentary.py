@@ -3,9 +3,9 @@
 import random
 
 from football_sim.engine import EventType, simulate_match
-from football_sim.engine.match_loop import MatchEvent
-from football_sim.engine.probability_engine import EventOutcome, ShotResult, Zone
-from football_sim.fixtures import STRONG_TEAM, WEAK_TEAM
+from football_sim.engine.match import MatchEvent
+from football_sim.engine.events import EventOutcome, ShotResult, Zone
+from football_sim.teams import STRONG_TEAM, WEAK_TEAM
 from football_sim.presentation.commentary import (
     CORNER_TEMPLATES,
     FOUL_TEMPLATES,
@@ -125,7 +125,8 @@ def test_match_commentary_notable_only_excludes_advance_and_plain_possession_cha
     commentary = generate_match_commentary(result.events, notable_only=True, rng=random.Random(1))
     notable_count = sum(
         1 for e in result.events
-        if e.outcome.event_type in (EventType.SHOT, EventType.FOUL, EventType.CORNER) or e.yellow_card
+        if e.outcome.event_type in (EventType.SHOT, EventType.PENALTY, EventType.FOUL, EventType.CORNER)
+        or e.yellow_card or e.injury or e.substitutions
     )
     assert len(commentary) == notable_count
     assert len(commentary) < len(result.events)

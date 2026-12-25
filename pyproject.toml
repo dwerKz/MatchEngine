@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matchengine"
+version = "0.2.0"
+description = "Probability based football match simulator with a CLI and a web pitch view"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["football_sim*", "web*", "analysis*"]
+
+[tool.setuptools.package-data]
+football_sim = ["data/*.json"]
+web = ["static/*", "demo/*"]
+analysis = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

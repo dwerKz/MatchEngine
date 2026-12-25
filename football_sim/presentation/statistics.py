@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from football_sim.engine.match_loop import MatchResult
-from football_sim.engine.probability_engine import EventType
+from football_sim.engine.match import MatchResult
+from football_sim.engine.events import EventType
 
 
 @dataclass(frozen=True)
@@ -41,15 +41,17 @@ def compute_match_statistics(result: MatchResult) -> MatchStatistics:
     home_injuries = away_injuries = 0
 
     for event in result.events:
-        if event.possessing_team is home_team:
-            home_possession_minutes += event.duration_minutes
-        else:
-            away_possession_minutes += event.duration_minutes
+        # A foul stops play, so its duration is nobody's possession.
+        if event.outcome.event_type != EventType.FOUL:
+            if event.possessing_team is home_team:
+                home_possession_minutes += event.duration_minutes
+            else:
+                away_possession_minutes += event.duration_minutes
 
         outcome = event.outcome
         is_home_acting = outcome.acting_team is home_team
 
-        if outcome.event_type == EventType.SHOT and outcome.shot is not None:
+        if outcome.shot is not None:
             if is_home_acting:
                 home_shots += 1
                 home_shots_on_target += outcome.shot.on_target
@@ -77,7 +79,7 @@ def compute_match_statistics(result: MatchResult) -> MatchStatistics:
 
 
         if event.injury:
-            if is_home_acting:
+            if event.injured_team is home_team:
                 home_injuries += 1
             else:
                 away_injuries += 1
