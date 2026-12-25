@@ -28,7 +28,10 @@ jobs:
       - run: python3 -m web.build_demo _site
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
           include-hidden-files: true
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
